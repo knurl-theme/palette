@@ -141,8 +141,8 @@
           "oklch": "oklch(53.3% 0.184 256.2)"
         },
         "mark": {
-          "hex": "#c2dbff",
-          "oklch": "oklch(88.5% 0.056 256.2)"
+          "hex": "#c4ddff",
+          "oklch": "oklch(89.0% 0.054 256.2)"
         },
         "selected": {
           "hex": "#d7e8ff",
@@ -223,8 +223,8 @@
           "oklch": "oklch(53.3% 0.184 256.2)"
         },
         "mark": {
-          "hex": "#113562",
-          "oklch": "oklch(33.0% 0.090 256.2)"
+          "hex": "#103461",
+          "oklch": "oklch(32.5% 0.090 256.2)"
         },
         "selected": {
           "hex": "#0171e3",
@@ -307,8 +307,8 @@
           "oklch": "oklch(54.5% 0.150 47.2)"
         },
         "mark": {
-          "hex": "#ffcdb4",
-          "oklch": "oklch(88.5% 0.066 47.2)"
+          "hex": "#ffcfb8",
+          "oklch": "oklch(89.0% 0.063 47.2)"
         },
         "selected": {
           "hex": "#fedfd0",
@@ -389,8 +389,8 @@
           "oklch": "oklch(54.5% 0.150 47.2)"
         },
         "mark": {
-          "hex": "#572405",
-          "oklch": "oklch(33.0% 0.086 47.2)"
+          "hex": "#562303",
+          "oklch": "oklch(32.5% 0.086 47.2)"
         },
         "selected": {
           "hex": "#be5611",
@@ -473,8 +473,8 @@
           "oklch": "oklch(53.0% 0.196 13.3)"
         },
         "mark": {
-          "hex": "#ffc9cd",
-          "oklch": "oklch(88.5% 0.061 13.3)"
+          "hex": "#ffccd0",
+          "oklch": "oklch(89.0% 0.058 13.3)"
         },
         "selected": {
           "hex": "#ffdddf",
@@ -555,8 +555,8 @@
           "oklch": "oklch(53.0% 0.196 13.3)"
         },
         "mark": {
-          "hex": "#5a1d28",
-          "oklch": "oklch(33.0% 0.090 13.3)"
+          "hex": "#591c26",
+          "oklch": "oklch(32.5% 0.090 13.3)"
         },
         "selected": {
           "hex": "#cd2b52",
@@ -639,8 +639,8 @@
           "oklch": "oklch(51.7% 0.150 144.1)"
         },
         "mark": {
-          "hex": "#bfe5be",
-          "oklch": "oklch(88.5% 0.066 144.1)"
+          "hex": "#c1e7c0",
+          "oklch": "oklch(89.0% 0.066 144.1)"
         },
         "selected": {
           "hex": "#d7eed6",
@@ -721,8 +721,8 @@
           "oklch": "oklch(51.7% 0.150 144.1)"
         },
         "mark": {
-          "hex": "#144016",
-          "oklch": "oklch(33.0% 0.085 144.1)"
+          "hex": "#123f14",
+          "oklch": "oklch(32.5% 0.085 144.1)"
         },
         "selected": {
           "hex": "#2a8630",
