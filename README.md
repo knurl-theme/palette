@@ -28,7 +28,7 @@ The colors behind [Knurl](https://github.com/knurl-theme): neutral grays, four a
 
 Colors are worked out in [OKLCH](https://oklch.com) so the accents carry the same weight. Edit `build.py` and run `python3 build.py`. It checks that text stays readable (WCAG AA) and rewrites the other files.
 
-Push to `main` and every theme follows. Each repository looks at the palette once an hour, rebuilds, and releases a new version if its colors changed. To skip the wait, run its **Release** workflow by hand.
+Push to `main` and every theme follows. Once the `THEMES_TOKEN` secret is set, the push starts each theme's **Release** workflow straight away, which rebuilds and releases a new version if its colors changed. Each repository also looks at the palette once an hour, as a fallback.
 
 ## Make a theme for another app
 

@@ -1,0 +1,29 @@
+# Starts every theme's release workflow as soon as a palette change reaches main, instead of waiting for their hourly runs.
+# Needs the THEMES_TOKEN secret: a fine-grained token for the knurl-theme organization with Actions read and write
+# access to the theme repos. Without it this workflow does nothing, and the hourly runs remain the fallback.
+name: Rebuild themes
+on:
+  push:
+    branches: [main]
+    paths: [palette.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [vscode, obsidian, thymer, zed, ghostty, raycast, neovim]
+    env:
+      GH_TOKEN: ${{ secrets.THEMES_TOKEN }}
+    steps:
+      - name: Start the ${{ matrix.theme }} release
+        if: env.GH_TOKEN != ''
+        run: gh api --method POST "repos/knurl-theme/${{ matrix.theme }}/actions/workflows/release.yml/dispatches" -f ref=main
+      - name: Explain the skip
+        if: env.GH_TOKEN == ''
+        run: echo "::warning::THEMES_TOKEN is not set, so ${{ matrix.theme }} waits for its hourly run."
