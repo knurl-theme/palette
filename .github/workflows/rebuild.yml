@@ -1,0 +1,33 @@
+# Starts the release workflow of every Knurl port when a palette change reaches main. A port is any knurl-theme
+# repository with the topic knurl-port, so a new app only needs the topic.
+# Signs in as the Knurl Rebuild GitHub App, which may only start workflows. Each run's token expires within an hour.
+name: Rebuild themes
+on:
+  push:
+    branches: [main]
+    paths: [palette.json]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          client-id: ${{ vars.KNURL_APP_CLIENT_ID }}
+          private-key: ${{ secrets.KNURL_APP_PRIVATE_KEY }}
+          owner: knurl-theme
+          permission-actions: write
+      - name: Start every port's release
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          ports=$(gh api --paginate /installation/repositories --jq '.repositories[] | select(.topics | index("knurl-port")) | .name')
+          failed=0
+          for port in $ports; do
+            gh workflow run release.yml --repo "knurl-theme/$port" --ref main || failed=1
+          done
+          exit $failed

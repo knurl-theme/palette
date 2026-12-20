@@ -106,8 +106,3 @@ jobs:
             fi
           } > "$RUNNER_TEMP/notes.md"
           gh release create "$VERSION" --title "$VERSION" --target "$(git rev-parse HEAD)" --notes-file "$RUNNER_TEMP/notes.md" $ASSETS
-
-      # GitHub pauses schedules after 60 quiet days. Enabling the workflow again restarts the count.
-      - name: Keep the schedule alive
-        if: github.event_name == 'schedule'
-        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/enable"
