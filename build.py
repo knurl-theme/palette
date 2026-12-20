@@ -13,9 +13,9 @@ GRAY_HUE = 286
 # Four siblings cut from one cloth. They share seven pigments: vermilion, avocado, rhodamine, gold, viridian, cobalt and
 # violet, with comments quiet and italic. A vermilion-orange cursor marks every one of them. What tells them apart is color
 # alone: the paper under the code, and which pigment leads. The lead colors the keywords, links, selection and button, and
-# vermilion takes over the lead's usual token. Poster leads with vermilion, Plywood with gold, Enamel with cobalt
-# (vermilion calls) and Gouache with viridian (vermilion members). All four sit on slightly cool off-white and charcoal
-# paper, Gouache's leaning green; dark-mode leads are softened so they glow rather than shout.
+# vermilion takes over the lead's usual token. Poster leads with vermilion, Brass with gold, Enamel with cobalt
+# (vermilion calls) and Patina with viridian (vermilion members). All four sit on slightly cool off-white and charcoal
+# paper, Patina's leaning green; dark-mode leads are softened so they glow rather than shout.
 # Every color is OKLCH: (lightness, chroma, hue). "editor" is the ground, which tints and shifts that sibling's grays.
 SIBLINGS = {
     "poster": {
@@ -48,7 +48,7 @@ SIBLINGS = {
             "editor": (0.207, 0.004, 229.0),
         },
     },
-    "plywood": {
+    "brass": {
         "light": {
             "keyword": (0.496, 0.103, 77.6),
             "string": (0.491, 0.138, 144.9),
@@ -108,7 +108,7 @@ SIBLINGS = {
             "editor": (0.203, 0.012, 254.1),
         },
     },
-    "gouache": {
+    "patina": {
         "light": {
             "keyword": (0.467, 0.080, 190.1),
             "string": (0.490, 0.125, 145.1),
@@ -388,7 +388,7 @@ def preview(palette):
     cell, gap, row = 88, 8, 72
     half = len(roles) * (cell + gap) + gap
     height = len(palette["accent"]) * row + 2 * gap
-    out = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {2 * half} {height}" role="img" aria-label="Poster, Plywood, Enamel and Gouache in light and dark">'
+    out = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {2 * half} {height}" role="img" aria-label="Poster, Brass, Enamel and Patina in light and dark">'
     out += f'<rect width="{half}" height="{height}" fill="#ffffff"/><rect x="{half}" width="{half}" height="{height}" fill="{palette["gray"]["20"]["hex"]}"/>'
     for y, modes in enumerate(palette["accent"].values()):
         for side, mode in enumerate(("light", "dark")):

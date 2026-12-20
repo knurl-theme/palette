@@ -167,7 +167,7 @@
 	--knurl-meta-soft: oklch(86.0% 0.083 301.9);
 }
 
-[data-knurl="plywood-light"] {
+[data-knurl="brass-light"] {
 	--knurl-gray-16: oklch(17.6% 0.004 236.9);
 	--knurl-gray-20: oklch(21.5% 0.005 236.9);
 	--knurl-gray-23: oklch(24.4% 0.006 236.9);
@@ -223,7 +223,7 @@
 	--knurl-meta-soft: oklch(42.6% 0.086 302.2);
 }
 
-[data-knurl="plywood-dark"] {
+[data-knurl="brass-dark"] {
 	--knurl-gray-16: oklch(17.6% 0.004 236.9);
 	--knurl-gray-20: oklch(21.5% 0.005 236.9);
 	--knurl-gray-23: oklch(24.4% 0.006 236.9);
@@ -391,7 +391,7 @@
 	--knurl-meta-soft: oklch(86.0% 0.072 329.7);
 }
 
-[data-knurl="gouache-light"] {
+[data-knurl="patina-light"] {
 	--knurl-gray-16: oklch(17.7% 0.006 184.3);
 	--knurl-gray-20: oklch(21.6% 0.008 184.3);
 	--knurl-gray-23: oklch(24.5% 0.009 184.3);
@@ -447,7 +447,7 @@
 	--knurl-meta-soft: oklch(42.4% 0.077 301.8);
 }
 
-[data-knurl="gouache-dark"] {
+[data-knurl="patina-dark"] {
 	--knurl-gray-16: oklch(17.7% 0.006 184.3);
 	--knurl-gray-20: oklch(21.6% 0.008 184.3);
 	--knurl-gray-23: oklch(24.5% 0.009 184.3);

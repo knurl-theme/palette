@@ -1,15 +1,15 @@
 # Knurl palette
 
-The colors behind [Knurl](https://github.com/knurl-theme): four sibling themes, Poster, Plywood, Enamel and Gouache, in light and dark.
+The colors behind [Knurl](https://github.com/knurl-theme): four sibling themes, Poster, Brass, Enamel and Patina, in light and dark.
 
-![Poster, Plywood, Enamel and Gouache, each in light and dark](preview.svg)
+![Poster, Brass, Enamel and Patina, each in light and dark](preview.svg)
 
 | Sibling | Button | Link in light | Link in dark | Paper (light / dark) |
 | --- | --- | --- | --- | --- |
-| Poster | `#c14c00` | `#931a00` | `#e79f75` | `#f5f8fa` / `#161819` |
-| Plywood | `#9a620a` | `#825901` | `#d5a95c` | `#f5f8fa` / `#171a1c` |
+| Poster | `#c14c00` | `#931a00` | `#ff917c` | `#f5f8fa` / `#161819` |
+| Brass | `#9a620a` | `#825901` | `#d0ac40` | `#f5f8fa` / `#171a1c` |
 | Enamel | `#2d53ca` | `#2447c5` | `#92aff0` | `#f6f8fa` / `#14171b` |
-| Gouache | `#057567` | `#026864` | `#69beb8` | `#f5f8f8` / `#161b1a` |
+| Patina | `#057567` | `#026864` | `#69beb8` | `#f5f8f8` / `#161b1a` |
 
 ## What's in it
 
