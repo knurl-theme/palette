@@ -10,44 +10,157 @@ ROOT = Path(__file__).parent
 GRAYS = [16, 20, 23, 25, 28, 32, 35, 38, 44, 48, 50, 54, 56, 60, 62, 65, 68, 71, 75, 77, 79, 83, 87, 91, 94, 95, 96, 97, 99, 100]
 GRAY_HUE = 286
 
-# Buttons use these exact colors in light and dark.
-ACCENTS = {
-    "cobalt": dict(lightness=0.563, chroma=0.193, hue=256.2),
-    "copper": dict(lightness=0.575, chroma=0.152, hue=47.2),
-    "garnet": dict(lightness=0.560, chroma=0.196, hue=13.3),
-    "malachite": dict(lightness=0.547, chroma=0.150, hue=144.1),
+# Four siblings cut from one cloth. They share seven pigments: vermilion, avocado, rhodamine, gold, viridian, cobalt and
+# violet, with comments quiet and italic. A vermilion-orange cursor marks every one of them. What tells them apart is color
+# alone: the paper under the code, and which pigment leads. The lead colors the keywords, links, selection and button, and
+# vermilion takes over the lead's usual token. Poster leads with vermilion on neutral paper, Plywood with gold on cream and
+# walnut, Enamel with ultramarine on porcelain and steel (vermilion calls), Gouache with viridian on celadon and slate
+# (vermilion members).
+# Every color is OKLCH: (lightness, chroma, hue). "editor" is the ground, which tints and shifts that sibling's grays.
+SIBLINGS = {
+    "poster": {
+        "light": {
+            "keyword": (0.449, 0.159, 34.7),
+            "string": (0.498, 0.157, 144.9),
+            "number": (0.539, 0.176, 352.0),
+            "type": (0.518, 0.106, 84.1),
+            "member": (0.505, 0.090, 181.6),
+            "function": (0.524, 0.203, 259.0),
+            "meta": (0.534, 0.171, 302.4),
+            "link": (0.540, 0.149, 47.1),
+            "cursor": (0.608, 0.169, 46.8),
+            "fill": (0.565, 0.165, 43.8),
+            "tint": (0.905, 0.033, 49.3),
+            "editor": (0.997, 0.0, 89.9),
+        },
+        "dark": {
+            "keyword": (0.770, 0.144, 44.3),
+            "string": (0.672, 0.154, 145.0),
+            "number": (0.707, 0.149, 352.1),
+            "type": (0.840, 0.148, 83.8),
+            "member": (0.674, 0.120, 182.0),
+            "function": (0.691, 0.163, 259.2),
+            "meta": (0.703, 0.143, 301.9),
+            "link": (0.770, 0.144, 44.3),
+            "cursor": (0.729, 0.170, 47.0),
+            "fill": (0.565, 0.165, 43.8),
+            "tint": (0.360, 0.064, 42.3),
+            "editor": (0.207, 0.004, 48.5),
+        },
+    },
+    "plywood": {
+        "light": {
+            "keyword": (0.496, 0.103, 77.6),
+            "string": (0.491, 0.138, 144.9),
+            "number": (0.525, 0.146, 352.0),
+            "type": (0.437, 0.138, 39.6),
+            "member": (0.492, 0.088, 182.2),
+            "function": (0.509, 0.176, 259.1),
+            "meta": (0.519, 0.144, 302.2),
+            "link": (0.496, 0.103, 77.6),
+            "cursor": (0.596, 0.164, 47.2),
+            "fill": (0.545, 0.115, 69.8),
+            "tint": (0.905, 0.044, 85.2),
+            "editor": (0.977, 0.003, 67.8),
+        },
+        "dark": {
+            "keyword": (0.839, 0.150, 80.0),
+            "string": (0.680, 0.129, 145.1),
+            "number": (0.711, 0.124, 351.9),
+            "type": (0.749, 0.130, 35.2),
+            "member": (0.681, 0.101, 181.7),
+            "function": (0.696, 0.138, 259.1),
+            "meta": (0.706, 0.119, 301.8),
+            "link": (0.840, 0.147, 77.7),
+            "cursor": (0.735, 0.170, 47.1),
+            "fill": (0.545, 0.115, 69.8),
+            "tint": (0.370, 0.049, 81.2),
+            "editor": (0.215, 0.007, 78.2),
+        },
+    },
+    "enamel": {
+        "light": {
+            "keyword": (0.469, 0.199, 274.9),
+            "string": (0.492, 0.154, 145.0),
+            "number": (0.532, 0.166, 352.1),
+            "type": (0.511, 0.105, 83.6),
+            "member": (0.499, 0.089, 182.4),
+            "function": (0.526, 0.165, 39.9),
+            "meta": (0.500, 0.149, 329.9),
+            "link": (0.469, 0.199, 274.9),
+            "cursor": (0.604, 0.168, 46.8),
+            "fill": (0.525, 0.190, 275.0),
+            "tint": (0.894, 0.031, 275.0),
+            "editor": (0.988, 0.0, 89.9),
+        },
+        "dark": {
+            "keyword": (0.755, 0.142, 278.3),
+            "string": (0.673, 0.146, 144.8),
+            "number": (0.706, 0.140, 352.2),
+            "type": (0.840, 0.141, 83.8),
+            "member": (0.674, 0.115, 181.5),
+            "function": (0.801, 0.121, 44.3),
+            "meta": (0.739, 0.120, 329.7),
+            "link": (0.755, 0.142, 278.3),
+            "cursor": (0.729, 0.170, 47.0),
+            "fill": (0.525, 0.190, 275.0),
+            "tint": (0.361, 0.068, 275.0),
+            "editor": (0.204, 0.013, 264.2),
+        },
+    },
+    "gouache": {
+        "light": {
+            "keyword": (0.470, 0.081, 190.2),
+            "string": (0.493, 0.125, 145.2),
+            "number": (0.523, 0.134, 351.8),
+            "type": (0.507, 0.104, 84.1),
+            "member": (0.523, 0.165, 39.7),
+            "function": (0.511, 0.160, 259.2),
+            "meta": (0.520, 0.129, 301.8),
+            "link": (0.470, 0.081, 190.2),
+            "cursor": (0.598, 0.165, 46.9),
+            "fill": (0.504, 0.090, 180.6),
+            "tint": (0.904, 0.029, 180.2),
+            "editor": (0.978, 0.002, 197.1),
+        },
+        "dark": {
+            "keyword": (0.734, 0.116, 189.9),
+            "string": (0.685, 0.118, 145.1),
+            "number": (0.712, 0.112, 352.4),
+            "type": (0.839, 0.113, 83.9),
+            "member": (0.811, 0.114, 44.5),
+            "function": (0.700, 0.126, 258.8),
+            "meta": (0.707, 0.108, 302.0),
+            "link": (0.734, 0.116, 189.9),
+            "cursor": (0.738, 0.170, 47.1),
+            "fill": (0.504, 0.090, 180.6),
+            "tint": (0.360, 0.045, 177.8),
+            "editor": (0.216, 0.008, 169.5),
+        },
+    },
 }
-LIGHT_TEXT_CONTRAST = 5.7  # WCAG contrast on white for links and code, so they stay readable on selections too.
-DARK_LINK_APCA = 55  # How strongly dark-mode links read against the page, the same for every accent.
 
-# Fixed colors for meaning: errors, warnings, diffs, terminals, callouts. Three are the accents' links, so they match.
-# Red has a hue of its own, so an error never looks like a Garnet link. Its lightness is set by hand: solved for contrast, it turns pink.
+LIGHT_TEXT_CONTRAST = 4.5  # WCAG contrast for code and links on the editor, the sidebar and a selection.
+DARK_LINK_APCA = 55  # How strongly dark-mode links read against the page.
+COLOR_BLIND_SEPARATION = 0.05  # Least OKLab distance between a keyword and error red, as deuteranopes and protanopes see them.
+
+# Fixed colors for meaning: errors, warnings, diffs, terminals, callouts. The same in every sibling.
+# Red has a hue of its own, and keywords keep a clear step of lightness from it. Its lightness is set by hand: solved for
+# contrast, it turns pink.
 SIGNALS = {
     "red": dict(chroma=0.210, hue=25, light=0.54, dark=0.69),
-    "orange": "copper",
+    "orange": dict(chroma=0.152, hue=47.2, light=0.524, dark=0.748),
     "yellow": dict(chroma=0.130, hue=88),
-    "green": "malachite",
+    "green": dict(chroma=0.150, hue=144.1, light=0.496, dark=0.722),
     "cyan": dict(chroma=0.110, hue=205),
-    "blue": "cobalt",
+    "blue": dict(chroma=0.193, hue=256.2, light=0.514, dark=0.738),
     "purple": dict(chroma=0.160, hue=300),
     "pink": dict(chroma=0.160, hue=345),
 }
-HIGHLIGHT = {"light": dict(lightness=0.93, chroma=0.10, hue=95), "dark": dict(lightness=0.39, chroma=0.07, hue=88)}  # A highlighter, behind text.
-LIGHT_SIGNAL_CONTRAST = 4.9  # WCAG contrast on white for signals that aren't accents.
+HIGHLIGHT = {"light": dict(lightness=0.93, chroma=0.10, hue=95), "dark": dict(lightness=0.37, chroma=0.07, hue=88)}  # A highlighter, behind text.
+LIGHT_SIGNAL_CONTRAST = 4.9  # WCAG contrast on white for signals.
 
-# In code the accent leads, on keywords. Every other kind of token has a quieter hue of its own, the same in every accent,
-# except that blue stands in for the hue the accent already uses.
-CODE = {
-    "string": "green",
-    "number": "orange",
-    "type": "yellow",
-    "member": "cyan",
-    "function": "purple",
-    "meta": "pink",
-}
-CODE_TAKEN = {"copper": "number", "garnet": "meta", "malachite": "string"}
-STAND_IN_CHROMA = 0.160  # Keeps the stand-in blue quieter than the accent.
-CODE_CHROMA = {"light": 0.85, "dark": 0.65}  # How much of a signal's chroma code keeps. Dark colors on white need more.
+CODE = ["keyword", "string", "number", "type", "member", "function", "meta"]
 
 
 def to_linear(lightness, chroma, hue):
@@ -112,98 +225,147 @@ def light_lightness(chroma, hue, contrast):
     )
 
 
-def dark_lightness(chroma, hue, contrast):
-    page = gray(20)["hex"]
+def dark_lightness(chroma, hue, contrast, page):
     return next(step / 500 for step in range(250, 500) if apca(color(step / 500, chroma, hue)["hex"], page) >= contrast)
 
 
-def accent(lightness, chroma, hue):
-    strength = min(chroma / 0.16, 1)
-
-    def tint(tint_lightness, base, extra):
-        return color(tint_lightness, base + extra * strength, hue)
-
-    light_link = light_lightness(chroma, hue, LIGHT_TEXT_CONTRAST)
-    dark_link = dark_lightness(chroma, hue, DARK_LINK_APCA)
-    return {
-        "light": {
-            "link": color(light_link, chroma, hue),
-            "link-hover": color(light_link - 0.05, chroma, hue),
-            "fill": color(lightness, chroma, hue),
-            "fill-hover": color(lightness - 0.03, chroma, hue),
-            "mark": tint(0.89, 0.01, 0.06),
-            "selected": tint(0.925, 0.006, 0.036),
-            "tint": tint(0.962, 0.003, 0.018),
-            "wash": tint(0.983, 0.001, 0.009),
-        },
-        "dark": {
-            "link": color(dark_link, chroma, hue),
-            "link-hover": color(dark_link + 0.07, chroma * 0.75, hue),
-            "fill": color(lightness, chroma, hue),
-            "fill-hover": color(lightness - 0.03, chroma, hue),
-            "mark": tint(0.325, 0.01, 0.08),
-            "selected": color(lightness, chroma, hue),
-            "tint": tint(0.27, 0.01, 0.045),
-            "wash": tint(0.96, 0.003, 0.018),
-        },
-    }
+def sibling_grays(light_ground, dark_ground):
+    """The grays, leaning toward a sibling's ground. Light steps scale toward its light paper and dark steps toward its
+    dark one, so contrast between them holds and every port's roles land on that sibling's ground without knowing it."""
+    out = {}
+    for step in GRAYS:
+        lightness = step / 100
+        if lightness >= 0.5:
+            ground_lightness, chroma, hue = light_ground
+            lightness *= ground_lightness
+        else:
+            ground_lightness, chroma, hue = dark_ground
+            lightness = 1 - (1 - lightness) * (1 - ground_lightness) / 0.8
+        out[f"gray-{step}"] = color(lightness, chroma * min(1, 4 * lightness), hue)
+    return out
 
 
-def signal(source, accents):
-    if isinstance(source, str):
-        return {mode: accents[source][mode]["link"] for mode in ("light", "dark")}
+def sibling(name):
+    """A sibling's roles in light and dark: its grays, its lead color in links and selections, and its code."""
+    seeds = SIBLINGS[name]
+    grays = sibling_grays(seeds["light"]["editor"], seeds["dark"]["editor"])
+    modes = {}
+    for mode, seed in seeds.items():
+        link, fill, (tint_l, tint_c, tint_h) = seed["link"], seed["fill"], seed["tint"]
+        lead = lambda lightness, chroma: color(lightness, chroma, tint_h)
+        roles = dict(grays)
+        if mode == "light":
+            while wcag(color(*link)["hex"], color(*seed["tint"])["hex"]) < LIGHT_TEXT_CONTRAST:
+                link = (link[0] - 0.002, link[1], link[2])
+            roles |= {
+                "link": color(*link),
+                "link-hover": color(link[0] - 0.05, link[1], link[2]),
+                "cursor": color(*seed["cursor"]),
+                "fill": color(*fill),
+                "fill-hover": color(fill[0] - 0.03, fill[1], fill[2]),
+                "mark": lead(0.89, tint_c * 1.6 + 0.004),
+                "selected": color(*seed["tint"]),
+                "tint": lead(0.962, tint_c * 0.5),
+                "wash": lead(0.983, tint_c * 0.25),
+            }
+        else:
+            roles |= {
+                "link": color(*link),
+                "link-hover": color(link[0] + 0.07, link[1] * 0.75, link[2]),
+                "cursor": color(*seed["cursor"]),
+                "fill": color(*fill),
+                "fill-hover": color(fill[0] - 0.03, fill[1], fill[2]),
+                "mark": color(*seed["tint"]),
+                "selected": color(*fill),
+                "tint": lead(0.27, tint_c * 0.8),
+                "wash": lead(0.96, tint_c * 0.5),
+            }
+        page = grays["gray-20"]["hex"]
+        for part in CODE:
+            lightness, chroma, hue = seed[part]
+            if mode == "light":  # Code stays readable on a selected line, so it may sit a little deeper than its seed.
+                while wcag(color(lightness, chroma, hue)["hex"], roles["selected"]["hex"]) < LIGHT_TEXT_CONTRAST:
+                    lightness -= 0.002
+            soft = chroma * 0.6
+            roles[part] = color(lightness, chroma, hue)
+            roles[f"{part}-soft"] = (
+                color(light_lightness(soft, hue, 8.5), soft, hue)
+                if mode == "light"
+                else color(dark_lightness(soft, hue, 76, page), soft, hue)
+            )
+        if mode == "dark":  # Code stays readable where text is selected or a search matches, so the mark may sit deeper.
+            mark = seed["tint"]
+            while min(wcag(roles[part]["hex"], color(*mark)["hex"]) for part in CODE) < LIGHT_TEXT_CONTRAST:
+                mark = (mark[0] - 0.005, mark[1], mark[2])
+            roles["mark"] = color(*mark)
+        modes[mode] = roles
+    return modes
+
+
+def signal(source):
     chroma, hue = source["chroma"], source["hue"]
     return {
         "light": color(source.get("light") or light_lightness(chroma, hue, LIGHT_SIGNAL_CONTRAST), chroma, hue),
-        "dark": color(source.get("dark") or dark_lightness(chroma, hue, DARK_LINK_APCA), chroma, hue),
+        "dark": color(source.get("dark") or dark_lightness(chroma, hue, DARK_LINK_APCA, gray(20)["hex"]), chroma, hue),
     }
 
 
-def code(name):
-    """A quieter signal, and a "soft" shade of it nearer the text color, to tell related tokens apart."""
-    seed = SIGNALS[name]
-    seed = ACCENTS[seed] if isinstance(seed, str) else seed
-    strength = min(seed["chroma"], STAND_IN_CHROMA) if name == "blue" else seed["chroma"]
-    chroma, hue = {mode: strength * share for mode, share in CODE_CHROMA.items()}, seed["hue"]
-    soft = {mode: c * 0.6 for mode, c in chroma.items()}
-    return {
-        "light": color(light_lightness(chroma["light"], hue, LIGHT_TEXT_CONTRAST), chroma["light"], hue),
-        "dark": color(dark_lightness(chroma["dark"], hue, 60), chroma["dark"], hue),
-    }, {
-        "light": color(light_lightness(soft["light"], hue, 8.5), soft["light"], hue),
-        "dark": color(dark_lightness(soft["dark"], hue, 76), soft["dark"], hue),
-    }
+# How people with the two common kinds of red-green color blindness see a color (Machado 2009, full strength).
+COLOR_BLINDNESS = {
+    "deuteranopia": [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+    "protanopia": [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+}
+
+
+def seen(hex_color, matrix):
+    """A color in OKLab, as someone with this kind of color blindness sees it."""
+    rgb = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels(hex_color)]
+    r, g, b = [min(1, max(0, sum(m * c for m, c in zip(row, rgb)))) for row in matrix]
+    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+    s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+    return (
+        0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+        1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+        0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+    )
 
 
 def check(palette):
-    """Every pair of text and background must pass WCAG AA."""
-    white, ink, dark_page = "#ffffff", palette["gray"]["23"]["hex"], palette["gray"]["20"]["hex"]
-    for name, modes in palette["signal"].items():
-        ratio = min(wcag(modes["light"]["hex"], white), wcag(modes["dark"]["hex"], dark_page))
-        if ratio < 4.5:
-            raise SystemExit(f"{name}: only {ratio:.2f}:1 on the page")
+    """Every pair of text and background must pass WCAG AA, dark links must reach APCA 55, and keywords must stay apart
+    from error red for color-blind readers."""
     for name, modes in palette["accent"].items():
         light, dark = ({k: v["hex"] for k, v in modes[mode].items()} for mode in ("light", "dark"))
+        pages = {"light": (light["gray-100"], light["gray-97"]), "dark": (dark["gray-20"], dark["gray-23"])}
         pairs = {
-            "light link on page": (light["link"], white),
+            "light button": ("#ffffff", light["fill"]),
+            "light selected row": (light["gray-23"], light["selected"]),
+            "light text selection": (light["gray-23"], light["mark"]),
             "light link on tint": (light["link"], light["tint"]),
-            "light button": (white, light["fill"]),
-            "light selected row": (ink, light["selected"]),
-            "light text selection": (ink, light["mark"]),
-            "light link on selection": (light["link"], light["selected"]),
-            "dark link on page": (dark["link"], dark_page),
-            "dark link on tint": (dark["link"], dark["tint"]),
-            "dark button": (white, dark["fill"]),
-            "dark text selection": (white, dark["mark"]),
+            "dark button": ("#ffffff", dark["fill"]),
+            "dark text selection": (dark["gray-100"], dark["mark"]),
         }
-        pairs |= {f"light {part}": (light[part], white) for part in CODE}
-        pairs |= {f"light {part} on selection": (light[part], light["selected"]) for part in CODE}
-        pairs |= {f"dark {part}": (dark[part], dark_page) for part in CODE}
+        pairs |= {f"light {part} on selection": (light[part], light["selected"]) for part in CODE + ["link"]}
+        pairs |= {f"dark {part} on selection": (dark[part], dark["mark"]) for part in CODE}
+        for mode, roles in (("light", light), ("dark", dark)):
+            for page, where in zip(pages[mode], ("editor", "sidebar")):
+                pairs |= {f"{mode} {part} on {where}": (roles[part], page) for part in CODE + ["link"]}
+            pairs |= {f"{mode} {signal} on editor": (palette["signal"][signal][mode]["hex"], pages[mode][0]) for signal in palette["signal"]}
         worst = min(pairs, key=lambda pair: wcag(*pairs[pair]))
         ratio = wcag(*pairs[worst])
         if ratio < 4.5:
             raise SystemExit(f"{name}: {worst} is only {ratio:.2f}:1")
-        print(f"{name}: lowest contrast {ratio:.1f}:1 ({worst}), dark link APCA {apca(*pairs['dark link on page']):.0f}")
+        link_apca = apca(dark["link"], dark["gray-20"])
+        if link_apca < DARK_LINK_APCA:
+            raise SystemExit(f"{name}: dark link reaches only APCA {link_apca:.0f}")
+        apart = min(
+            math.dist(seen(roles["keyword"], matrix), seen(palette["signal"]["red"][mode]["hex"], matrix))
+            for mode, roles in (("light", light), ("dark", dark))
+            for matrix in COLOR_BLINDNESS.values()
+        )
+        if apart < COLOR_BLIND_SEPARATION:
+            raise SystemExit(f"{name}: keywords and error red are only {apart:.3f} apart for color-blind readers")
+        print(f"{name}: lowest contrast {ratio:.1f}:1 ({worst}), dark link APCA {link_apca:.0f}, keyword vs red {apart:.3f}")
 
 
 def css(palette):
@@ -226,7 +388,7 @@ def preview(palette):
     cell, gap, row = 88, 8, 72
     half = len(roles) * (cell + gap) + gap
     height = len(palette["accent"]) * row + 2 * gap
-    out = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {2 * half} {height}" role="img" aria-label="Cobalt, Copper, Garnet and Malachite in light and dark">'
+    out = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {2 * half} {height}" role="img" aria-label="Poster, Plywood, Enamel and Gouache in light and dark">'
     out += f'<rect width="{half}" height="{height}" fill="#ffffff"/><rect x="{half}" width="{half}" height="{height}" fill="{palette["gray"]["20"]["hex"]}"/>'
     for y, modes in enumerate(palette["accent"].values()):
         for side, mode in enumerate(("light", "dark")):
@@ -235,16 +397,10 @@ def preview(palette):
     return out + "</svg>\n"
 
 
-accents = {name: accent(**seed) for name, seed in ACCENTS.items()}
-for name in ACCENTS:
-    for part, source in CODE.items():
-        normal, soft = code("blue" if CODE_TAKEN.get(name) == part else source)
-        for mode in ("light", "dark"):
-            accents[name][mode] |= {part: normal[mode], f"{part}-soft": soft[mode]}
 palette = {
     "gray": {str(step): gray(step) for step in GRAYS},
-    "accent": accents,
-    "signal": {name: signal(source, accents) for name, source in SIGNALS.items()},
+    "accent": {name: sibling(name) for name in SIBLINGS},
+    "signal": {name: signal(source) for name, source in SIGNALS.items()},
     "highlight": {mode: color(**seed) for mode, seed in HIGHLIGHT.items()},
 }
 check(palette)
