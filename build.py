@@ -10,23 +10,35 @@ ROOT = Path(__file__).parent
 GRAYS = [16, 20, 23, 25, 28, 32, 35, 38, 44, 48, 50, 54, 56, 60, 62, 65, 68, 71, 75, 77, 79, 83, 87, 91, 94, 95, 96, 97, 99, 100]
 GRAY_HUE = 286
 
-# Four siblings cut from one cloth. They share seven pigments: vermilion, avocado, rhodamine, gold, viridian, cobalt and
-# violet, with comments quiet and italic. A vermilion-orange cursor marks every one of them. What tells them apart is color
-# alone: the paper under the code, and which pigment leads. The lead colors the keywords, links, selection and button, and
-# vermilion takes over the lead's usual token. Poster leads with vermilion, Brass with gold, Enamel with cobalt
-# (vermilion calls) and Patina with viridian (vermilion members). All four sit on slightly cool off-white and charcoal
-# paper, Patina's leaning green; dark-mode leads are softened so they glow rather than shout.
-# Every color is OKLCH: (lightness, chroma, hue). "editor" is the ground, which tints and shifts that sibling's grays.
+# Five mid-century pigments make up all the code, the same in every theme. Comments, parameters and properties stay gray.
+# Every color is OKLCH: (lightness, chroma, hue).
+PIGMENTS = {
+    "light": {
+        "vermilion": (0.500, 0.155, 38),
+        "gold": (0.492, 0.108, 70),
+        "avocado": (0.475, 0.122, 132),
+        "viridian": (0.475, 0.085, 188),
+        "cobalt": (0.480, 0.165, 258),
+    },
+    "dark": {
+        "vermilion": (0.765, 0.120, 42),
+        "gold": (0.835, 0.115, 84),
+        "avocado": (0.770, 0.110, 122),
+        "viridian": (0.765, 0.085, 188),
+        "cobalt": (0.745, 0.105, 252),
+    },
+}
+CODE = {"function": "cobalt", "type": "gold", "string": "avocado", "number": "viridian"}
+
+# Four siblings cut from one cloth. What tells them apart is color alone: the paper under the code, and which pigment leads.
+# The lead colors the keywords, links, selection and button, and vermilion takes over the lead's usual token. All four sit on
+# slightly cool off-white and charcoal paper, Patina's leaning green; dark-mode leads are softened so they glow rather than
+# shout. A vermilion-orange cursor marks every one of them. "editor" is the ground, which tints and shifts a sibling's grays.
+LEADS = {"poster": "vermilion", "brass": "gold", "enamel": "cobalt", "patina": "viridian"}
 SIBLINGS = {
     "poster": {
         "light": {
             "keyword": (0.429, 0.159, 32.9),
-            "string": (0.483, 0.152, 144.9),
-            "number": (0.525, 0.176, 351.9),
-            "type": (0.504, 0.103, 83.9),
-            "member": (0.489, 0.088, 182.1),
-            "function": (0.509, 0.198, 259.1),
-            "meta": (0.521, 0.171, 302.2),
             "link": (0.429, 0.159, 32.9),
             "cursor": (0.608, 0.169, 46.8),
             "fill": (0.565, 0.165, 43.8),
@@ -35,12 +47,6 @@ SIBLINGS = {
         },
         "dark": {
             "keyword": (0.766, 0.115, 32.0),
-            "string": (0.676, 0.154, 145.0),
-            "number": (0.710, 0.149, 352.1),
-            "type": (0.840, 0.148, 83.8),
-            "member": (0.677, 0.120, 182.1),
-            "function": (0.694, 0.161, 259.3),
-            "meta": (0.706, 0.143, 301.9),
             "link": (0.766, 0.115, 32.0),
             "cursor": (0.729, 0.170, 47.0),
             "fill": (0.565, 0.165, 43.8),
@@ -51,12 +57,6 @@ SIBLINGS = {
     "brass": {
         "light": {
             "keyword": (0.496, 0.103, 77.6),
-            "string": (0.491, 0.138, 144.9),
-            "number": (0.525, 0.146, 352.0),
-            "type": (0.437, 0.138, 39.6),
-            "member": (0.492, 0.088, 182.2),
-            "function": (0.509, 0.176, 259.1),
-            "meta": (0.519, 0.144, 302.2),
             "link": (0.496, 0.103, 77.6),
             "cursor": (0.596, 0.164, 47.2),
             "fill": (0.545, 0.115, 69.8),
@@ -65,12 +65,6 @@ SIBLINGS = {
         },
         "dark": {
             "keyword": (0.757, 0.130, 90.0),
-            "string": (0.683, 0.129, 145.1),
-            "number": (0.714, 0.123, 351.8),
-            "type": (0.749, 0.130, 35.2),
-            "member": (0.684, 0.101, 181.8),
-            "function": (0.699, 0.138, 259.1),
-            "meta": (0.710, 0.119, 301.9),
             "link": (0.757, 0.130, 90.0),
             "cursor": (0.735, 0.170, 47.1),
             "fill": (0.545, 0.115, 69.8),
@@ -81,12 +75,6 @@ SIBLINGS = {
     "enamel": {
         "light": {
             "keyword": (0.460, 0.200, 266.2),
-            "string": (0.483, 0.152, 145.0),
-            "number": (0.523, 0.166, 352.3),
-            "type": (0.505, 0.104, 83.2),
-            "member": (0.492, 0.088, 182.2),
-            "function": (0.517, 0.163, 39.8),
-            "meta": (0.494, 0.149, 329.9),
             "link": (0.460, 0.200, 266.2),
             "cursor": (0.604, 0.168, 46.8),
             "fill": (0.490, 0.190, 265.9),
@@ -95,12 +83,6 @@ SIBLINGS = {
         },
         "dark": {
             "keyword": (0.757, 0.099, 265.6),
-            "string": (0.673, 0.146, 144.8),
-            "number": (0.706, 0.140, 352.2),
-            "type": (0.840, 0.141, 83.8),
-            "member": (0.674, 0.115, 181.5),
-            "function": (0.801, 0.121, 44.3),
-            "meta": (0.739, 0.120, 329.7),
             "link": (0.757, 0.099, 265.6),
             "cursor": (0.729, 0.170, 47.0),
             "fill": (0.490, 0.190, 265.9),
@@ -111,12 +93,6 @@ SIBLINGS = {
     "patina": {
         "light": {
             "keyword": (0.467, 0.080, 190.1),
-            "string": (0.490, 0.125, 145.1),
-            "number": (0.520, 0.134, 351.9),
-            "type": (0.504, 0.103, 83.8),
-            "member": (0.521, 0.165, 39.5),
-            "function": (0.507, 0.161, 259.2),
-            "meta": (0.517, 0.129, 301.8),
             "link": (0.467, 0.080, 190.1),
             "cursor": (0.598, 0.165, 46.9),
             "fill": (0.504, 0.090, 180.6),
@@ -125,12 +101,6 @@ SIBLINGS = {
         },
         "dark": {
             "keyword": (0.746, 0.083, 189.6),
-            "string": (0.685, 0.118, 145.1),
-            "number": (0.712, 0.112, 352.4),
-            "type": (0.839, 0.113, 83.9),
-            "member": (0.811, 0.114, 44.5),
-            "function": (0.700, 0.126, 258.8),
-            "meta": (0.707, 0.108, 302.0),
             "link": (0.746, 0.083, 189.6),
             "cursor": (0.738, 0.170, 47.1),
             "fill": (0.504, 0.090, 180.6),
@@ -159,8 +129,6 @@ SIGNALS = {
 }
 HIGHLIGHT = {"light": dict(lightness=0.93, chroma=0.10, hue=95), "dark": dict(lightness=0.37, chroma=0.07, hue=88)}  # A highlighter, behind text.
 LIGHT_SIGNAL_CONTRAST = 4.9  # WCAG contrast on white for signals.
-
-CODE = ["keyword", "string", "number", "type", "member", "function", "meta"]
 
 
 def to_linear(lightness, chroma, hue):
@@ -281,21 +249,16 @@ def sibling(name):
                 "wash": lead(0.96, tint_c * 0.5),
             }
         page = grays["gray-20"]["hex"]
-        for part in CODE:
-            lightness, chroma, hue = seed[part]
-            if mode == "light":  # Code stays readable on a selected line, so it may sit a little deeper than its seed.
-                while wcag(color(lightness, chroma, hue)["hex"], roles["selected"]["hex"]) < LIGHT_TEXT_CONTRAST:
-                    lightness -= 0.002
-            soft = chroma * 0.6
-            roles[part] = color(lightness, chroma, hue)
-            roles[f"{part}-soft"] = (
-                color(light_lightness(soft, hue, 8.5), soft, hue)
-                if mode == "light"
-                else color(dark_lightness(soft, hue, 76, page), soft, hue)
-            )
+        lightness, chroma, hue = seed["keyword"]
+        if mode == "light":  # Code stays readable on a selected line, so it may sit a little deeper than its seed.
+            while wcag(color(lightness, chroma, hue)["hex"], roles["selected"]["hex"]) < LIGHT_TEXT_CONTRAST:
+                lightness -= 0.002
+        roles["keyword"] = color(lightness, chroma, hue)
+        for part, pigment in CODE.items():
+            roles[part] = color(*PIGMENTS[mode]["vermilion" if pigment == LEADS[name] else pigment])
         if mode == "dark":  # Code stays readable where text is selected or a search matches, so the mark may sit deeper.
             mark = seed["tint"]
-            while min(wcag(roles[part]["hex"], color(*mark)["hex"]) for part in CODE) < LIGHT_TEXT_CONTRAST:
+            while min(wcag(roles[part]["hex"], color(*mark)["hex"]) for part in ["keyword", *CODE]) < LIGHT_TEXT_CONTRAST:
                 mark = (mark[0] - 0.005, mark[1], mark[2])
             roles["mark"] = color(*mark)
         modes[mode] = roles
@@ -345,11 +308,11 @@ def check(palette):
             "dark button": ("#ffffff", dark["fill"]),
             "dark text selection": (dark["gray-100"], dark["mark"]),
         }
-        pairs |= {f"light {part} on selection": (light[part], light["selected"]) for part in CODE + ["link"]}
-        pairs |= {f"dark {part} on selection": (dark[part], dark["mark"]) for part in CODE}
+        pairs |= {f"light {part} on selection": (light[part], light["selected"]) for part in ["keyword", "link", *CODE]}
+        pairs |= {f"dark {part} on selection": (dark[part], dark["mark"]) for part in ["keyword", *CODE]}
         for mode, roles in (("light", light), ("dark", dark)):
             for page, where in zip(pages[mode], ("editor", "sidebar")):
-                pairs |= {f"{mode} {part} on {where}": (roles[part], page) for part in CODE + ["link"]}
+                pairs |= {f"{mode} {part} on {where}": (roles[part], page) for part in ["keyword", "link", *CODE]}
             pairs |= {f"{mode} {signal} on editor": (palette["signal"][signal][mode]["hex"], pages[mode][0]) for signal in palette["signal"]}
         worst = min(pairs, key=lambda pair: wcag(*pairs[pair]))
         ratio = wcag(*pairs[worst])

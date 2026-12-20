@@ -14,7 +14,7 @@ The colors behind [Knurl](https://github.com/knurl-theme): four themes, Poster, 
 ## What's in it
 
 - **Themes:** four, each in light and dark. Each has its own background grays and one main color for keywords, links, selection and buttons.
-- **Code colors:** seven, shared by all four themes. A theme's main color goes on keywords, and the cursor is orange in all of them.
+- **Code colors:** five, shared by all four themes: vermilion, gold, avocado, viridian and cobalt. A theme's main color goes on keywords, and vermilion takes that color's usual place. Comments, parameters and properties are gray, and the cursor is orange in all of them.
 - **Grays:** numbered by lightness, from 16 (darkest) to 100 (white). There's a neutral set, and each theme has its own.
 - **Signal colors:** red, orange, yellow, green, cyan, blue, purple and pink, for errors, warnings, diffs and notes. They're the same in every theme.
 - **Highlight:** a background color for highlighted text.
