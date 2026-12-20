@@ -4,12 +4,12 @@ The colors behind [Knurl](https://github.com/knurl-theme): four sibling themes, 
 
 ![Poster, Brass, Enamel and Patina, each in light and dark](preview.svg)
 
-| Sibling | Button | Link in light | Link in dark | Paper (light / dark) |
-| --- | --- | --- | --- | --- |
-| Poster | `#c14c00` | `#931a00` | `#f39784` | `#f5f8fa` / `#161819` |
-| Brass | `#9a620a` | `#825901` | `#d0ac40` | `#f5f8fa` / `#171a1c` |
-| Enamel | `#2d53ca` | `#2447c5` | `#92aff0` | `#f6f8fa` / `#14171b` |
-| Patina | `#057567` | `#026864` | `#69beb8` | `#f5f8f8` / `#161b1a` |
+| Sibling | Button | Link (light / dark) | Paper (light / dark) |
+| --- | --- | --- | --- |
+| Poster | `#c14c00` | `#931a00` / `#f39784` | `#f5f8fa` / `#161819` |
+| Brass | `#9a620a` | `#825901` / `#d0ac40` | `#f5f8fa` / `#171a1c` |
+| Enamel | `#2d53ca` | `#2447c5` / `#92aff0` | `#f6f8fa` / `#14171b` |
+| Patina | `#057567` | `#026864` / `#69beb8` | `#f5f8f8` / `#161b1a` |
 
 ## What's in it
 
