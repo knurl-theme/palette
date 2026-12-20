@@ -5,9 +5,9 @@ on:
   workflow_call:
     inputs:
       manifest:
-        description: The JSON file that holds the theme's version.
+        description: The JSON or TOML file that holds the theme's version. Leave it out when the tags are the only record.
         type: string
-        required: true
+        default: ""
       published:
         description: What people receive, as git pathspecs. A change to any of these makes a release.
         type: string
@@ -56,15 +56,21 @@ jobs:
         id: version
         run: |
           set -f # keep the pathspecs in $PUBLISHED as written
-          version=$(jq -r .version "$MANIFEST")
+          if [ -n "$MANIFEST" ]; then
+            version=$(sed -nE 's/^\s*"?version"?\s*[:=]\s*"([^"]+)".*/\1/p' "$MANIFEST" | head -n 1)
+          else
+            version=$(git describe --tags --abbrev=0 2> /dev/null || echo 1.0.0)
+          fi
           released=true
           if git rev-parse --quiet --verify "refs/tags/$version" > /dev/null; then
             if git diff --cached --quiet "$version" -- $PUBLISHED; then
               released=false
             else
               next="${version%.*}.$((${version##*.} + 1))"
-              sed -i "0,/\"version\": \"$version\"/s//\"version\": \"$next\"/" "$MANIFEST"
-              git add "$MANIFEST"
+              if [ -n "$MANIFEST" ]; then
+                sed -i -E "0,/^(\s*\"?version\"?\s*[:=]\s*)\"$version\"/s//\1\"$next\"/" "$MANIFEST"
+                git add "$MANIFEST"
+              fi
               version=$next
             fi
           fi
