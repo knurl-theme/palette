@@ -280,16 +280,16 @@
 }
 
 [data-knurl="enamel-light"] {
-	--knurl-gray-16: oklch(16.4% 0.009 264.2);
-	--knurl-gray-20: oklch(20.4% 0.011 264.2);
-	--knurl-gray-23: oklch(23.4% 0.012 264.2);
-	--knurl-gray-25: oklch(25.4% 0.013 264.2);
-	--knurl-gray-28: oklch(28.4% 0.013 264.2);
-	--knurl-gray-32: oklch(32.3% 0.013 264.2);
-	--knurl-gray-35: oklch(35.3% 0.013 264.2);
-	--knurl-gray-38: oklch(38.3% 0.013 264.2);
-	--knurl-gray-44: oklch(44.3% 0.013 264.2);
-	--knurl-gray-48: oklch(48.3% 0.013 264.2);
+	--knurl-gray-16: oklch(16.4% 0.005 264.2);
+	--knurl-gray-20: oklch(20.4% 0.007 264.2);
+	--knurl-gray-23: oklch(23.4% 0.007 264.2);
+	--knurl-gray-25: oklch(25.4% 0.008 264.2);
+	--knurl-gray-28: oklch(28.4% 0.008 264.2);
+	--knurl-gray-32: oklch(32.3% 0.008 264.2);
+	--knurl-gray-35: oklch(35.3% 0.008 264.2);
+	--knurl-gray-38: oklch(38.3% 0.008 264.2);
+	--knurl-gray-44: oklch(44.3% 0.008 264.2);
+	--knurl-gray-48: oklch(48.3% 0.008 264.2);
 	--knurl-gray-50: oklch(49.4% 0.000 89.9);
 	--knurl-gray-54: oklch(53.4% 0.000 89.9);
 	--knurl-gray-56: oklch(55.3% 0.000 89.9);
@@ -336,16 +336,16 @@
 }
 
 [data-knurl="enamel-dark"] {
-	--knurl-gray-16: oklch(16.4% 0.009 264.2);
-	--knurl-gray-20: oklch(20.4% 0.011 264.2);
-	--knurl-gray-23: oklch(23.4% 0.012 264.2);
-	--knurl-gray-25: oklch(25.4% 0.013 264.2);
-	--knurl-gray-28: oklch(28.4% 0.013 264.2);
-	--knurl-gray-32: oklch(32.3% 0.013 264.2);
-	--knurl-gray-35: oklch(35.3% 0.013 264.2);
-	--knurl-gray-38: oklch(38.3% 0.013 264.2);
-	--knurl-gray-44: oklch(44.3% 0.013 264.2);
-	--knurl-gray-48: oklch(48.3% 0.013 264.2);
+	--knurl-gray-16: oklch(16.4% 0.005 264.2);
+	--knurl-gray-20: oklch(20.4% 0.007 264.2);
+	--knurl-gray-23: oklch(23.4% 0.007 264.2);
+	--knurl-gray-25: oklch(25.4% 0.008 264.2);
+	--knurl-gray-28: oklch(28.4% 0.008 264.2);
+	--knurl-gray-32: oklch(32.3% 0.008 264.2);
+	--knurl-gray-35: oklch(35.3% 0.008 264.2);
+	--knurl-gray-38: oklch(38.3% 0.008 264.2);
+	--knurl-gray-44: oklch(44.3% 0.008 264.2);
+	--knurl-gray-48: oklch(48.3% 0.008 264.2);
 	--knurl-gray-50: oklch(49.4% 0.000 89.9);
 	--knurl-gray-54: oklch(53.4% 0.000 89.9);
 	--knurl-gray-56: oklch(55.3% 0.000 89.9);
