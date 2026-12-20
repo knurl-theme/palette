@@ -28,11 +28,11 @@ The colors behind [Knurl](https://github.com/knurl-theme): neutral grays, four a
 
 Colors are worked out in [OKLCH](https://oklch.com) so the accents carry the same weight. Edit `build.py` and run `python3 build.py`. It checks that text stays readable (WCAG AA) and rewrites the other files.
 
-Push to `main` and every theme follows. Once the `THEMES_TOKEN` secret is set, the push starts each theme's **Release** workflow straight away, which rebuilds and releases a new version if its colors changed. Each repository also looks at the palette once an hour, as a fallback.
+Push to `main` and every theme follows. Once the Knurl Rebuild app is set up, the push starts the **Release** workflow straight away in every `knurl-theme` repository with the topic `knurl-port`, which rebuilds and releases a new version if its colors changed. Each repository also looks at the palette once an hour, as a fallback.
 
 ## Make a theme for another app
 
-Give its repository a `build.py` that reads `palette.json` and writes the theme, and a workflow that calls [`theme.yml`](.github/workflows/theme.yml) from here. The [Obsidian theme](https://github.com/knurl-theme/obsidian) is a small one to copy.
+Give its repository a `build.py` that reads `palette.json` and writes the theme, and a workflow that calls [`theme.yml`](.github/workflows/theme.yml) from here. Name that workflow `release.yml`, let it be started by hand (`workflow_dispatch`), and give the repository the topic `knurl-port` so palette changes reach it straight away. The [Obsidian theme](https://github.com/knurl-theme/obsidian) is a small one to copy.
 
 ## License
 

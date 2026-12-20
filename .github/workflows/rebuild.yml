@@ -1,6 +1,7 @@
-# Starts every theme's release workflow as soon as a palette change reaches main, instead of waiting for their hourly runs.
-# Needs the THEMES_TOKEN secret: a fine-grained token for the knurl-theme organization with Actions read and write
-# access to the theme repos. Without it this workflow does nothing, and the hourly runs remain the fallback.
+# Starts the release workflow of every Knurl port as soon as a palette change reaches main, instead of waiting for
+# their hourly runs. A port is any knurl-theme repository with the topic knurl-port, so a new app only needs the topic.
+# Uses the Knurl Rebuild GitHub App, which may only start workflows. Each run gets a token that expires within an hour.
+# Needs the variable KNURL_APP_CLIENT_ID and the secret KNURL_APP_PRIVATE_KEY; without them this does nothing.
 name: Rebuild themes
 on:
   push:
@@ -14,16 +15,31 @@ permissions:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        theme: [vscode, obsidian, thymer, zed, ghostty, raycast, neovim]
-    env:
-      GH_TOKEN: ${{ secrets.THEMES_TOKEN }}
     steps:
-      - name: Start the ${{ matrix.theme }} release
-        if: env.GH_TOKEN != ''
-        run: gh api --method POST "repos/knurl-theme/${{ matrix.theme }}/actions/workflows/release.yml/dispatches" -f ref=main
       - name: Explain the skip
-        if: env.GH_TOKEN == ''
-        run: echo "::warning::THEMES_TOKEN is not set, so ${{ matrix.theme }} waits for its hourly run."
+        if: vars.KNURL_APP_CLIENT_ID == ''
+        run: echo "::warning::The Knurl Rebuild app isn't set up, so the ports wait for their hourly runs."
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        if: vars.KNURL_APP_CLIENT_ID != ''
+        id: app
+        with:
+          client-id: ${{ vars.KNURL_APP_CLIENT_ID }}
+          private-key: ${{ secrets.KNURL_APP_PRIVATE_KEY }}
+          owner: knurl-theme
+          permission-actions: write
+      - name: Start every port's release
+        if: vars.KNURL_APP_CLIENT_ID != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          ports=$(gh api --paginate /installation/repositories --jq '.repositories[] | select(.topics | index("knurl-port")) | "\(.name) \(.default_branch)"')
+          if [ -z "$ports" ]; then echo "::warning::No repository has the knurl-port topic."; exit 0; fi
+          failed=0
+          while read -r name branch; do
+            if gh api --method POST "repos/knurl-theme/$name/actions/workflows/release.yml/dispatches" -f ref="$branch"; then
+              echo "Started $name"
+            else
+              echo "::error::Couldn't start $name"; failed=1
+            fi
+          done <<< "$ports"
+          exit $failed
