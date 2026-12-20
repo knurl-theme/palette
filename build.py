@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Work out every Knurl color in OKLCH, check its contrast, and write palette.json, palette.css and preview.svg."""
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+
+# Grays are named by their OKLCH lightness, in percent.
+GRAYS = [16, 20, 23, 25, 28, 32, 35, 38, 44, 48, 50, 54, 56, 60, 62, 65, 68, 71, 75, 77, 79, 83, 87, 91, 94, 95, 96, 97, 99, 100]
+GRAY_HUE = 286
+
+# Buttons use these exact colors in light and dark. "link" is the lightness of links in light mode.
+ACCENTS = {
+    "cobalt": dict(lightness=0.563, chroma=0.193, hue=256.2, link=0.522),
+    "copper": dict(lightness=0.575, chroma=0.152, hue=47.2, link=0.548),
+    "garnet": dict(lightness=0.560, chroma=0.196, hue=13.3, link=0.558),
+    "malachite": dict(lightness=0.547, chroma=0.150, hue=144.1, link=0.521),
+}
+DARK_LINK_APCA = 55  # How strongly dark-mode links read against the page, the same for every accent.
+
+
+def to_linear(lightness, chroma, hue):
+    a, b = chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))
+    l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3
+    return (
+        4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+        -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+        -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+    )
+
+
+def color(lightness, chroma, hue):
+    """An OKLCH color and its hex. Chroma drops until the color fits in sRGB, so both always match."""
+    while chroma > 0 and not all(-0.0005 <= c <= 1.0005 for c in to_linear(lightness, chroma, hue)):
+        chroma -= 0.001
+    chroma = max(chroma, 0)
+    rgb = [min(1, max(0, c)) for c in to_linear(lightness, chroma, hue)]
+    rgb = [12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055 for c in rgb]
+    return {
+        "hex": "#" + "".join(f"{round(c * 255):02x}" for c in rgb),
+        "oklch": f"oklch({lightness * 100:.1f}% {chroma:.3f} {hue:g})",
+    }
+
+
+def channels(hex_color):
+    return [int(hex_color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+
+
+def wcag(a, b):
+    def luminance(hex_color):
+        r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels(hex_color)]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    low, high = sorted((luminance(a), luminance(b)))
+    return (high + 0.05) / (low + 0.05)
+
+
+def apca(text, background):
+    """APCA 0.1.9 contrast, as a positive number."""
+
+    def luminance(hex_color):
+        y = sum(k * c**2.4 for k, c in zip((0.2126729, 0.7151522, 0.072175), channels(hex_color)))
+        return y + (0.022 - y) ** 1.414 if y < 0.022 else y
+
+    t, b = luminance(text), luminance(background)
+    score = (b**0.56 - t**0.57) if b > t else (t**0.62 - b**0.65)
+    return max(0, score * 114 - 2.7)
+
+
+def gray(percent):
+    """Nearly neutral, a touch cool. The tint fades out toward black and white."""
+    lightness = percent / 100
+    return color(lightness, 0.008 * min(1, 2 * lightness, 10 * (1 - lightness)), GRAY_HUE)
+
+
+def accent(lightness, chroma, hue, link):
+    strength = min(chroma / 0.16, 1)
+
+    def tint(tint_lightness, base, extra):
+        return color(tint_lightness, base + extra * strength, hue)
+
+    page = gray(20)["hex"]
+    dark_link = next(
+        step / 500 for step in range(250, 500) if apca(color(step / 500, chroma, hue)["hex"], page) >= DARK_LINK_APCA
+    )
+    return {
+        "light": {
+            "link": color(link, chroma, hue),
+            "link-hover": color(link - 0.05, chroma, hue),
+            "fill": color(lightness, chroma, hue),
+            "fill-hover": color(lightness - 0.03, chroma, hue),
+            "mark": tint(0.87, 0.01, 0.06),
+            "selected": tint(0.925, 0.006, 0.036),
+            "tint": tint(0.962, 0.003, 0.018),
+            "wash": tint(0.983, 0.001, 0.009),
+        },
+        "dark": {
+            "link": color(dark_link, chroma, hue),
+            "link-hover": color(dark_link + 0.07, chroma * 0.75, hue),
+            "fill": color(lightness, chroma, hue),
+            "fill-hover": color(lightness - 0.03, chroma, hue),
+            "mark": tint(0.40, 0.01, 0.08),
+            "selected": color(lightness, chroma, hue),
+            "tint": tint(0.27, 0.01, 0.045),
+            "wash": tint(0.96, 0.003, 0.018),
+        },
+    }
+
+
+def check(palette):
+    """Every pair of text and background must pass WCAG AA."""
+    white, ink = "#ffffff", palette["gray"]["23"]["hex"]
+    for name, modes in palette["accent"].items():
+        light, dark = ({k: v["hex"] for k, v in modes[mode].items()} for mode in ("light", "dark"))
+        pairs = {
+            "light link on page": (light["link"], white),
+            "light link on tint": (light["link"], light["tint"]),
+            "light button": (white, light["fill"]),
+            "light selected row": (ink, light["selected"]),
+            "light text selection": (ink, light["mark"]),
+            "dark link on page": (dark["link"], palette["gray"]["20"]["hex"]),
+            "dark link on tint": (dark["link"], dark["tint"]),
+            "dark button": (white, dark["fill"]),
+            "dark text selection": (white, dark["mark"]),
+        }
+        worst = min(pairs, key=lambda pair: wcag(*pairs[pair]))
+        ratio = wcag(*pairs[worst])
+        if ratio < 4.5:
+            raise SystemExit(f"{name}: {worst} is only {ratio:.2f}:1")
+        print(f"{name}: lowest contrast {ratio:.1f}:1 ({worst}), dark link APCA {apca(*pairs['dark link on page']):.0f}")
+
+
+def css(palette):
+    grays = "".join(f"\t--knurl-gray-{step}: {c['oklch']};\n" for step, c in palette["gray"].items())
+    out = f":root {{\n{grays}}}\n"
+    for name, modes in palette["accent"].items():
+        for mode, roles in modes.items():
+            lines = "".join(f"\t--knurl-{role}: {c['oklch']};\n" for role, c in roles.items())
+            out += f'\n[data-knurl="{name}-{mode}"] {{\n{lines}}}\n'
+    return out
+
+
+def preview(palette):
+    """One row per accent: its light half, then its dark half."""
+    roles = ["link", "fill", "mark", "selected", "tint"]
+    cell, gap, row = 88, 8, 72
+    half = len(roles) * (cell + gap) + gap
+    height = len(palette["accent"]) * row + 2 * gap
+    out = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {2 * half} {height}" role="img" aria-label="Cobalt, Copper, Garnet and Malachite in light and dark">'
+    out += f'<rect width="{half}" height="{height}" fill="#ffffff"/><rect x="{half}" width="{half}" height="{height}" fill="{palette["gray"]["20"]["hex"]}"/>'
+    for y, modes in enumerate(palette["accent"].values()):
+        for side, mode in enumerate(("light", "dark")):
+            for x, role in enumerate(roles):
+                out += f'<rect x="{side * half + gap + x * (cell + gap)}" y="{gap + y * row + gap / 2:g}" width="{cell}" height="{row - gap}" rx="8" fill="{modes[mode][role]["hex"]}"/>'
+    return out + "</svg>\n"
+
+
+palette = {
+    "gray": {str(step): gray(step) for step in GRAYS},
+    "accent": {name: accent(**seed) for name, seed in ACCENTS.items()},
+}
+check(palette)
+(ROOT / "palette.json").write_text(json.dumps(palette, indent=2) + "\n")
+(ROOT / "palette.css").write_text(css(palette))
+(ROOT / "preview.svg").write_text(preview(palette))
