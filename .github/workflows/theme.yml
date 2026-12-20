@@ -1,0 +1,102 @@
+# Shared by every Knurl theme. Rebuilds the theme from the palette and, when the result differs from
+# the last release, raises the version, tags it and publishes a release.
+name: Theme
+on:
+  workflow_call:
+    inputs:
+      manifest:
+        description: The JSON file that holds the theme's version.
+        type: string
+        required: true
+      published:
+        description: What people receive, as git pathspecs. A change to any of these makes a release.
+        type: string
+        required: true
+      package:
+        description: An extra command to run before releasing, to make a file worth attaching.
+        type: string
+        default: ""
+      assets:
+        description: Files to attach to the release.
+        type: string
+        default: ""
+    outputs:
+      version:
+        description: The current version, released now or earlier.
+        value: ${{ jobs.release.outputs.version }}
+      released:
+        description: "'true' when this run made a release."
+        value: ${{ jobs.release.outputs.released }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      released: ${{ steps.version.outputs.released }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MANIFEST: ${{ inputs.manifest }}
+      PUBLISHED: ${{ inputs.published }}
+      ASSETS: ${{ inputs.assets }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Build from the latest palette
+        run: |
+          git clone --quiet --depth 1 https://github.com/knurl-theme/palette.git "$RUNNER_TEMP/palette"
+          cp "$RUNNER_TEMP/palette/palette.json" palette.json
+          python3 build.py
+          git add --all
+
+      - name: Choose the version
+        id: version
+        run: |
+          set -f # keep the pathspecs in $PUBLISHED as written
+          version=$(jq -r .version "$MANIFEST")
+          released=true
+          if git rev-parse --quiet --verify "refs/tags/$version" > /dev/null; then
+            if git diff --cached --quiet "$version" -- $PUBLISHED; then
+              released=false
+            else
+              next="${version%.*}.$((${version##*.} + 1))"
+              sed -i "0,/\"version\": \"$version\"/s//\"version\": \"$next\"/" "$MANIFEST"
+              git add "$MANIFEST"
+              version=$next
+            fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "released=$released" >> "$GITHUB_OUTPUT"
+          echo "$version, new release: $released" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --quiet --message "chore: rebuild from the palette for $VERSION"
+            git push --quiet
+          fi
+
+      - name: Package
+        if: inputs.package != '' && steps.version.outputs.released == 'true'
+        run: ${{ inputs.package }}
+
+      - name: Release
+        if: steps.version.outputs.released == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          last=$(git describe --tags --abbrev=0 2> /dev/null || true)
+          git log --format='- %s' ${last:+"$last.."} > "$RUNNER_TEMP/notes.md"
+          gh release create "$VERSION" --title "$VERSION" --target "$(git rev-parse HEAD)" --notes-file "$RUNNER_TEMP/notes.md" $ASSETS
+
+      # GitHub pauses schedules after 60 quiet days. Enabling the workflow again restarts the count.
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/enable"

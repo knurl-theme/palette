@@ -1,6 +1,6 @@
 # Knurl palette
 
-The colors behind [Knurl](https://github.com/knurl-theme): neutral grays and four accents, in light and dark.
+The colors behind [Knurl](https://github.com/knurl-theme): neutral grays, four accents and the colors that go with them, in light and dark.
 
 ![Cobalt, Copper, Garnet and Malachite, each in light and dark](preview.svg)
 
@@ -11,6 +11,14 @@ The colors behind [Knurl](https://github.com/knurl-theme): neutral grays and fou
 | Garnet | `#cd2b52` | `#cc2a51` | `#ff8393` |
 | Malachite | `#2a8630` | `#207e28` | `#64bd65` |
 
+## What's in it
+
+- **Grays.** Named by lightness, for surfaces and text.
+- **Accents.** Each has shades for links, buttons, selections and tints.
+- **Signals.** Red, orange, yellow, green, cyan, blue, purple and pink, for errors, warnings, diffs and callouts. Four of them are the accents.
+- **Code.** Each accent comes with colors for strings, numbers, types, members, functions and decorators. They stay clear of the accent, which keeps keywords to itself.
+- **Highlight.** A marker pen, to sit behind text.
+
 ## Use
 
 - `palette.json` has every color as hex and OKLCH.
@@ -19,6 +27,12 @@ The colors behind [Knurl](https://github.com/knurl-theme): neutral grays and fou
 ## Change a color
 
 Colors are worked out in [OKLCH](https://oklch.com) so the accents carry the same weight. Edit `build.py` and run `python3 build.py`. It checks that text stays readable (WCAG AA) and rewrites the other files.
+
+Push to `main` and every theme follows. Each repository looks at the palette once an hour, rebuilds, and releases a new version if its colors changed. To skip the wait, run its **Release** workflow by hand.
+
+## Make a theme for another app
+
+Give its repository a `build.py` that reads `palette.json` and writes the theme, and a workflow that calls [`theme.yml`](.github/workflows/theme.yml) from here. The [Obsidian theme](https://github.com/knurl-theme/obsidian) is a small one to copy.
 
 ## License
 

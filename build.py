@@ -19,6 +19,33 @@ ACCENTS = {
 }
 DARK_LINK_APCA = 55  # How strongly dark-mode links read against the page, the same for every accent.
 
+# Fixed colors for meaning: errors, warnings, diffs, terminals, callouts. Four are the accents' links, so they match.
+SIGNALS = {
+    "red": "garnet",
+    "orange": "copper",
+    "yellow": dict(chroma=0.130, hue=88),
+    "green": "malachite",
+    "cyan": dict(chroma=0.110, hue=205),
+    "blue": "cobalt",
+    "purple": dict(chroma=0.160, hue=300),
+    "pink": dict(chroma=0.160, hue=345),
+}
+HIGHLIGHT = {"light": dict(lightness=0.93, chroma=0.10, hue=95), "dark": dict(lightness=0.39, chroma=0.07, hue=88)}  # A highlighter, behind text.
+LIGHT_SIGNAL_CONTRAST = 4.9  # WCAG contrast on white for signals that aren't accents.
+
+# In code the accent leads, on keywords. Every other kind of token has a quieter hue of its own, the same in every accent,
+# except that blue stands in for the hue the accent already uses.
+CODE = {
+    "string": "green",
+    "number": "orange",
+    "type": "yellow",
+    "member": "cyan",
+    "function": "purple",
+    "meta": "pink",
+}
+CODE_TAKEN = {"copper": "number", "garnet": "meta", "malachite": "string"}
+CODE_CHROMA = {"light": 0.85, "dark": 0.65}  # How much of a signal's chroma code keeps. Dark colors on white need more.
+
 
 def to_linear(lightness, chroma, hue):
     a, b = chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))
@@ -76,23 +103,31 @@ def gray(percent):
     return color(lightness, 0.008 * min(1, 2 * lightness, 10 * (1 - lightness)), GRAY_HUE)
 
 
+def light_lightness(chroma, hue, contrast):
+    return next(
+        step / 500 for step in range(400, 150, -1) if wcag(color(step / 500, chroma, hue)["hex"], "#ffffff") >= contrast
+    )
+
+
+def dark_lightness(chroma, hue, contrast):
+    page = gray(20)["hex"]
+    return next(step / 500 for step in range(250, 500) if apca(color(step / 500, chroma, hue)["hex"], page) >= contrast)
+
+
 def accent(lightness, chroma, hue, link):
     strength = min(chroma / 0.16, 1)
 
     def tint(tint_lightness, base, extra):
         return color(tint_lightness, base + extra * strength, hue)
 
-    page = gray(20)["hex"]
-    dark_link = next(
-        step / 500 for step in range(250, 500) if apca(color(step / 500, chroma, hue)["hex"], page) >= DARK_LINK_APCA
-    )
+    dark_link = dark_lightness(chroma, hue, DARK_LINK_APCA)
     return {
         "light": {
             "link": color(link, chroma, hue),
             "link-hover": color(link - 0.05, chroma, hue),
             "fill": color(lightness, chroma, hue),
             "fill-hover": color(lightness - 0.03, chroma, hue),
-            "mark": tint(0.87, 0.01, 0.06),
+            "mark": tint(0.885, 0.01, 0.06),
             "selected": tint(0.925, 0.006, 0.036),
             "tint": tint(0.962, 0.003, 0.018),
             "wash": tint(0.983, 0.001, 0.009),
@@ -102,7 +137,7 @@ def accent(lightness, chroma, hue, link):
             "link-hover": color(dark_link + 0.07, chroma * 0.75, hue),
             "fill": color(lightness, chroma, hue),
             "fill-hover": color(lightness - 0.03, chroma, hue),
-            "mark": tint(0.40, 0.01, 0.08),
+            "mark": tint(0.33, 0.01, 0.08),
             "selected": color(lightness, chroma, hue),
             "tint": tint(0.27, 0.01, 0.045),
             "wash": tint(0.96, 0.003, 0.018),
@@ -110,9 +145,38 @@ def accent(lightness, chroma, hue, link):
     }
 
 
+def signal(source, accents):
+    if isinstance(source, str):
+        return {mode: accents[source][mode]["link"] for mode in ("light", "dark")}
+    chroma, hue = source["chroma"], source["hue"]
+    return {
+        "light": color(light_lightness(chroma, hue, LIGHT_SIGNAL_CONTRAST), chroma, hue),
+        "dark": color(dark_lightness(chroma, hue, DARK_LINK_APCA), chroma, hue),
+    }
+
+
+def code(name):
+    """A quieter signal, and a "soft" shade of it nearer the text color, to tell related tokens apart."""
+    seed = SIGNALS[name]
+    seed = ACCENTS[seed] if isinstance(seed, str) else seed
+    chroma, hue = {mode: seed["chroma"] * share for mode, share in CODE_CHROMA.items()}, seed["hue"]
+    soft = {mode: c * 0.6 for mode, c in chroma.items()}
+    return {
+        "light": color(light_lightness(chroma["light"], hue, 5.5), chroma["light"], hue),
+        "dark": color(dark_lightness(chroma["dark"], hue, 60), chroma["dark"], hue),
+    }, {
+        "light": color(light_lightness(soft["light"], hue, 7), soft["light"], hue),
+        "dark": color(dark_lightness(soft["dark"], hue, 76), soft["dark"], hue),
+    }
+
+
 def check(palette):
     """Every pair of text and background must pass WCAG AA."""
-    white, ink = "#ffffff", palette["gray"]["23"]["hex"]
+    white, ink, dark_page = "#ffffff", palette["gray"]["23"]["hex"], palette["gray"]["20"]["hex"]
+    for name, modes in palette["signal"].items():
+        ratio = min(wcag(modes["light"]["hex"], white), wcag(modes["dark"]["hex"], dark_page))
+        if ratio < 4.5:
+            raise SystemExit(f"{name}: only {ratio:.2f}:1 on the page")
     for name, modes in palette["accent"].items():
         light, dark = ({k: v["hex"] for k, v in modes[mode].items()} for mode in ("light", "dark"))
         pairs = {
@@ -121,11 +185,13 @@ def check(palette):
             "light button": (white, light["fill"]),
             "light selected row": (ink, light["selected"]),
             "light text selection": (ink, light["mark"]),
-            "dark link on page": (dark["link"], palette["gray"]["20"]["hex"]),
+            "dark link on page": (dark["link"], dark_page),
             "dark link on tint": (dark["link"], dark["tint"]),
             "dark button": (white, dark["fill"]),
             "dark text selection": (white, dark["mark"]),
         }
+        pairs |= {f"light {part}": (light[part], white) for part in CODE}
+        pairs |= {f"dark {part}": (dark[part], dark_page) for part in CODE}
         worst = min(pairs, key=lambda pair: wcag(*pairs[pair]))
         ratio = wcag(*pairs[worst])
         if ratio < 4.5:
@@ -136,6 +202,10 @@ def check(palette):
 def css(palette):
     grays = "".join(f"\t--knurl-gray-{step}: {c['oklch']};\n" for step, c in palette["gray"].items())
     out = f":root {{\n{grays}}}\n"
+    for mode in ("light", "dark"):
+        lines = "".join(f"\t--knurl-{name}: {modes[mode]['oklch']};\n" for name, modes in palette["signal"].items())
+        lines += f"\t--knurl-highlight: {palette['highlight'][mode]['oklch']};\n"
+        out += f'\n[data-knurl$="-{mode}"] {{\n{lines}}}\n'
     for name, modes in palette["accent"].items():
         for mode, roles in modes.items():
             lines = "".join(f"\t--knurl-{role}: {c['oklch']};\n" for role, c in roles.items())
@@ -158,9 +228,17 @@ def preview(palette):
     return out + "</svg>\n"
 
 
+accents = {name: accent(**seed) for name, seed in ACCENTS.items()}
+for name in ACCENTS:
+    for part, source in CODE.items():
+        normal, soft = code("blue" if CODE_TAKEN.get(name) == part else source)
+        for mode in ("light", "dark"):
+            accents[name][mode] |= {part: normal[mode], f"{part}-soft": soft[mode]}
 palette = {
     "gray": {str(step): gray(step) for step in GRAYS},
-    "accent": {name: accent(**seed) for name, seed in ACCENTS.items()},
+    "accent": accents,
+    "signal": {name: signal(source, accents) for name, source in SIGNALS.items()},
+    "highlight": {mode: color(**seed) for mode, seed in HIGHLIGHT.items()},
 }
 check(palette)
 (ROOT / "palette.json").write_text(json.dumps(palette, indent=2) + "\n")
