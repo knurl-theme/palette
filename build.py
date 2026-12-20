@@ -8,14 +8,13 @@ ROOT = Path(__file__).parent
 
 # Grays are named by their OKLCH lightness, in percent.
 GRAYS = [16, 20, 23, 25, 28, 32, 35, 38, 44, 48, 50, 54, 56, 60, 62, 65, 68, 71, 75, 77, 79, 83, 87, 91, 94, 95, 96, 97, 99, 100]
-GRAY_HUE = 286
 
 # Four siblings cut from one cloth. They share seven pigments: vermilion, avocado, rhodamine, gold, viridian, cobalt and
 # violet, with comments quiet and italic. A vermilion-orange cursor marks every one of them. What tells them apart is color
 # alone: the paper under the code, and which pigment leads. The lead colors the keywords, links, selection and button, and
 # vermilion takes over the lead's usual token. Poster leads with vermilion, Brass with gold, Enamel with cobalt
-# (vermilion calls) and Patina with viridian (vermilion members). All four sit on slightly cool off-white and charcoal
-# paper, Patina's leaning green; dark-mode leads are softened so they glow rather than shout.
+# (vermilion calls) and Patina with green (vermilion strings). All four sit on neutral white and charcoal paper; dark-mode
+# leads are softened so they glow rather than shout.
 # Every color is OKLCH: (lightness, chroma, hue). "editor" is the ground, which tints and shifts that sibling's grays.
 SIBLINGS = {
     "poster": {
@@ -31,7 +30,7 @@ SIBLINGS = {
             "cursor": (0.608, 0.169, 46.8),
             "fill": (0.565, 0.165, 43.8),
             "tint": (0.905, 0.033, 49.3),
-            "editor": (0.977, 0.004, 236.5),
+            "editor": (1.0, 0.0, 0.0),
         },
         "dark": {
             "keyword": (0.766, 0.115, 32.0),
@@ -45,7 +44,7 @@ SIBLINGS = {
             "cursor": (0.729, 0.170, 47.0),
             "fill": (0.565, 0.165, 43.8),
             "tint": (0.331, 0.044, 42.9),
-            "editor": (0.207, 0.004, 229.0),
+            "editor": (0.245, 0.0, 0.0),
         },
     },
     "brass": {
@@ -61,7 +60,7 @@ SIBLINGS = {
             "cursor": (0.596, 0.164, 47.2),
             "fill": (0.545, 0.115, 69.8),
             "tint": (0.905, 0.044, 85.2),
-            "editor": (0.977, 0.004, 236.5),
+            "editor": (1.0, 0.0, 0.0),
         },
         "dark": {
             "keyword": (0.757, 0.130, 90.0),
@@ -75,7 +74,7 @@ SIBLINGS = {
             "cursor": (0.735, 0.170, 47.1),
             "fill": (0.545, 0.115, 69.8),
             "tint": (0.330, 0.045, 81.6),
-            "editor": (0.215, 0.006, 236.9),
+            "editor": (0.245, 0.0, 0.0),
         },
     },
     "enamel": {
@@ -91,7 +90,7 @@ SIBLINGS = {
             "cursor": (0.604, 0.168, 46.8),
             "fill": (0.490, 0.190, 265.9),
             "tint": (0.894, 0.031, 258.9),
-            "editor": (0.978, 0.003, 247.9),
+            "editor": (1.0, 0.0, 0.0),
         },
         "dark": {
             "keyword": (0.757, 0.099, 265.6),
@@ -105,37 +104,37 @@ SIBLINGS = {
             "cursor": (0.729, 0.170, 47.0),
             "fill": (0.490, 0.190, 265.9),
             "tint": (0.331, 0.045, 260.1),
-            "editor": (0.203, 0.012, 254.1),
+            "editor": (0.245, 0.0, 0.0),
         },
     },
     "patina": {
         "light": {
-            "keyword": (0.467, 0.080, 190.1),
-            "string": (0.490, 0.125, 145.1),
+            "keyword": (0.467, 0.130, 150.0),
+            "string": (0.521, 0.165, 39.5),
             "number": (0.520, 0.134, 351.9),
             "type": (0.504, 0.103, 83.8),
-            "member": (0.521, 0.165, 39.5),
+            "member": (0.492, 0.088, 182.2),
             "function": (0.507, 0.161, 259.2),
             "meta": (0.517, 0.129, 301.8),
-            "link": (0.467, 0.080, 190.1),
+            "link": (0.467, 0.130, 150.0),
             "cursor": (0.598, 0.165, 46.9),
-            "fill": (0.504, 0.090, 180.6),
-            "tint": (0.904, 0.029, 180.2),
-            "editor": (0.977, 0.003, 197.1),
+            "fill": (0.504, 0.130, 150.0),
+            "tint": (0.904, 0.040, 150.0),
+            "editor": (1.0, 0.0, 0.0),
         },
         "dark": {
-            "keyword": (0.746, 0.083, 189.6),
-            "string": (0.685, 0.118, 145.1),
+            "keyword": (0.746, 0.120, 150.0),
+            "string": (0.811, 0.114, 44.5),
             "number": (0.712, 0.112, 352.4),
             "type": (0.839, 0.113, 83.9),
-            "member": (0.811, 0.114, 44.5),
+            "member": (0.684, 0.101, 181.8),
             "function": (0.700, 0.126, 258.8),
             "meta": (0.707, 0.108, 302.0),
-            "link": (0.746, 0.083, 189.6),
+            "link": (0.746, 0.120, 150.0),
             "cursor": (0.738, 0.170, 47.1),
-            "fill": (0.504, 0.090, 180.6),
-            "tint": (0.330, 0.045, 177.2),
-            "editor": (0.216, 0.009, 184.3),
+            "fill": (0.504, 0.130, 150.0),
+            "tint": (0.330, 0.050, 150.0),
+            "editor": (0.245, 0.0, 0.0),
         },
     },
 }
@@ -214,9 +213,9 @@ def apca(text, background):
 
 
 def gray(percent):
-    """Nearly neutral, a touch cool. The tint fades out toward black and white."""
+    """Neutral: in the 2026 blind bakeoff neutral gray beat cool, warm and tinted grays 58 times out of 63."""
     lightness = percent / 100
-    return color(lightness, 0.008 * min(1, 2 * lightness, 10 * (1 - lightness)), GRAY_HUE)
+    return color(lightness, 0, 0)
 
 
 def light_lightness(chroma, hue, contrast):

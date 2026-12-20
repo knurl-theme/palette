@@ -6,10 +6,10 @@ The colors behind [Knurl](https://github.com/knurl-theme): four themes, Poster, 
 
 | Theme | Button | Link (light / dark) | Paper (light / dark) |
 | --- | --- | --- | --- |
-| Poster | `#c14c00` | `#931a00` / `#f39784` | `#f5f8fa` / `#161819` |
-| Brass | `#9a620a` | `#825901` / `#d0ac40` | `#f5f8fa` / `#171a1c` |
-| Enamel | `#2d53ca` | `#2447c5` / `#92aff0` | `#f6f8fa` / `#14171b` |
-| Patina | `#057567` | `#026864` / `#69beb8` | `#f5f8f8` / `#161b1a` |
+| Poster | `#c14c00` | `#931a00` / `#f39784` | `#ffffff` / `#202020` |
+| Brass | `#9a620a` | `#825901` / `#d0ac40` | `#ffffff` / `#202020` |
+| Enamel | `#2d53ca` | `#2447c5` / `#92aff0` | `#ffffff` / `#202020` |
+| Patina | `#157839` | `#006d2f` / `#71c284` | `#ffffff` / `#202020` |
 
 ## What's in it
 
