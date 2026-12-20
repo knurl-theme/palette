@@ -47,7 +47,7 @@ jobs:
 
       - name: Build from the latest palette
         run: |
-          git clone --quiet --depth 1 https://github.com/knurl-theme/palette.git "$RUNNER_TEMP/palette"
+          git clone --quiet https://github.com/knurl-theme/palette.git "$RUNNER_TEMP/palette"
           cp "$RUNNER_TEMP/palette/palette.json" palette.json
           python3 build.py
           git add --all
@@ -93,7 +93,12 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           last=$(git describe --tags --abbrev=0 2> /dev/null || true)
-          git log --format='- %s' ${last:+"$last.."} > "$RUNNER_TEMP/notes.md"
+          {
+            git log --format='- %s' --invert-grep --grep='^chore: rebuild' ${last:+"$last.."}
+            if [ -n "$last" ]; then
+              git -C "$RUNNER_TEMP/palette" log --format='- %s (palette)' --since="$(git log -1 --format=%cI "$last")" -- palette.json
+            fi
+          } > "$RUNNER_TEMP/notes.md"
           gh release create "$VERSION" --title "$VERSION" --target "$(git rev-parse HEAD)" --notes-file "$RUNNER_TEMP/notes.md" $ASSETS
 
       # GitHub pauses schedules after 60 quiet days. Enabling the workflow again restarts the count.
