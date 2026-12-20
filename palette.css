@@ -142,8 +142,8 @@
 	--knurl-gray-97: oklch(94.8% 0.004 236.5);
 	--knurl-gray-99: oklch(96.7% 0.004 236.5);
 	--knurl-gray-100: oklch(97.7% 0.004 236.5);
-	--knurl-link: oklch(76.3% 0.103 50.9);
-	--knurl-link-hover: oklch(83.3% 0.077 50.9);
+	--knurl-link: oklch(76.9% 0.137 32);
+	--knurl-link-hover: oklch(83.9% 0.089 32);
 	--knurl-cursor: oklch(72.9% 0.170 47);
 	--knurl-fill: oklch(56.5% 0.165 43.8);
 	--knurl-fill-hover: oklch(53.5% 0.156 43.8);
@@ -151,8 +151,8 @@
 	--knurl-selected: oklch(56.5% 0.165 43.8);
 	--knurl-tint: oklch(27.0% 0.035 42.9);
 	--knurl-wash: oklch(96.0% 0.021 42.9);
-	--knurl-keyword: oklch(76.3% 0.103 50.9);
-	--knurl-keyword-soft: oklch(85.8% 0.062 50.9);
+	--knurl-keyword: oklch(76.9% 0.137 32);
+	--knurl-keyword-soft: oklch(86.2% 0.075 32);
 	--knurl-string: oklch(67.6% 0.154 145);
 	--knurl-string-soft: oklch(84.2% 0.092 145);
 	--knurl-number: oklch(71.0% 0.149 352.1);
@@ -254,8 +254,8 @@
 	--knurl-gray-97: oklch(94.8% 0.004 236.5);
 	--knurl-gray-99: oklch(96.7% 0.004 236.5);
 	--knurl-gray-100: oklch(97.7% 0.004 236.5);
-	--knurl-link: oklch(75.9% 0.108 79.7);
-	--knurl-link-hover: oklch(82.9% 0.081 79.7);
+	--knurl-link: oklch(75.7% 0.130 90);
+	--knurl-link-hover: oklch(82.7% 0.098 90);
 	--knurl-cursor: oklch(73.5% 0.170 47.1);
 	--knurl-fill: oklch(54.5% 0.115 69.8);
 	--knurl-fill-hover: oklch(51.5% 0.112 69.8);
@@ -263,8 +263,8 @@
 	--knurl-selected: oklch(54.5% 0.115 69.8);
 	--knurl-tint: oklch(27.0% 0.036 81.6);
 	--knurl-wash: oklch(96.0% 0.022 81.6);
-	--knurl-keyword: oklch(75.9% 0.108 79.7);
-	--knurl-keyword-soft: oklch(85.6% 0.065 79.7);
+	--knurl-keyword: oklch(75.7% 0.130 90);
+	--knurl-keyword-soft: oklch(85.6% 0.078 90);
 	--knurl-string: oklch(68.3% 0.129 145.1);
 	--knurl-string-soft: oklch(84.8% 0.077 145.1);
 	--knurl-number: oklch(71.4% 0.123 351.8);
