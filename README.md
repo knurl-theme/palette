@@ -6,14 +6,14 @@ The colors behind [Knurl](https://github.com/knurl-theme): four sibling themes, 
 
 | Sibling | Button | Link in light | Link in dark | Paper (light / dark) |
 | --- | --- | --- | --- | --- |
-| Poster | `#c14c00` | `#a44600` | `#ff9464` | `#fefefe` / `#1a1616` |
-| Plywood | `#9a620a` | `#825901` | `#ffbd4b` | `#fdf7ed` / `#1d1914` |
-| Enamel | `#1463d5` | `#0058ca` | `#7cafff` | `#f9fbfe` / `#13171f` |
-| Gouache | `#057567` | `#006965` | `#32c0b9` | `#f2faf7` / `#131c19` |
+| Poster | `#c14c00` | `#931a00` | `#e79f75` | `#f5f8fa` / `#161819` |
+| Plywood | `#9a620a` | `#825901` | `#d5a95c` | `#f5f8fa` / `#171a1c` |
+| Enamel | `#2d53ca` | `#2447c5` | `#92aff0` | `#f6f8fa` / `#14171b` |
+| Gouache | `#057567` | `#026864` | `#69beb8` | `#f5f8f8` / `#161b1a` |
 
 ## What's in it
 
-- **Siblings.** Each one has its own paper (grays that lean toward its ground), its own lead pigment on keywords, links, selections and the button, and its code colors.
+- **Siblings.** Each one has its own paper (slightly cool grays that lean toward its ground), its own lead pigment on keywords, links, selections and the button, and its code colors.
 - **Pigments.** Seven, shared by every sibling: vermilion, avocado, rhodamine, gold, viridian, cobalt and violet. A sibling's lead colors its keywords and vermilion takes the lead's usual token. A vermilion-orange cursor marks them all.
 - **Grays.** Named by lightness. The neutral set is here too; each sibling carries its own.
 - **Signals.** Red, orange, yellow, green, cyan, blue, purple and pink, for errors, warnings, diffs and callouts. The same in every sibling.
