@@ -1,10 +1,10 @@
 # Knurl palette
 
-The colors behind [Knurl](https://github.com/knurl-theme): four sibling themes, Poster, Brass, Enamel and Patina, in light and dark.
+The colors behind [Knurl](https://github.com/knurl-theme): four themes, Poster, Brass, Enamel and Patina, each in light and dark.
 
 ![Poster, Brass, Enamel and Patina, each in light and dark](preview.svg)
 
-| Sibling | Button | Link (light / dark) | Paper (light / dark) |
+| Theme | Button | Link (light / dark) | Paper (light / dark) |
 | --- | --- | --- | --- |
 | Poster | `#c14c00` | `#931a00` / `#f39784` | `#f5f8fa` / `#161819` |
 | Brass | `#9a620a` | `#825901` / `#d0ac40` | `#f5f8fa` / `#171a1c` |
@@ -13,16 +13,16 @@ The colors behind [Knurl](https://github.com/knurl-theme): four sibling themes, 
 
 ## What's in it
 
-- **Siblings.** Each one has its own paper (slightly cool grays that lean toward its ground), its own lead pigment on keywords, links, selections and the button, and its code colors.
-- **Pigments.** Seven, shared by every sibling: vermilion, avocado, rhodamine, gold, viridian, cobalt and violet. A sibling's lead colors its keywords and vermilion takes the lead's usual token. A vermilion-orange cursor marks them all.
-- **Grays.** Named by lightness. The neutral set is here too; each sibling carries its own.
-- **Signals.** Red, orange, yellow, green, cyan, blue, purple and pink, for errors, warnings, diffs and callouts. The same in every sibling.
-- **Highlight.** A marker pen, to sit behind text.
+- **Themes:** four, each in light and dark. Each has its own background grays and one main color for keywords, links, selection and buttons.
+- **Code colors:** seven, shared by all four themes. A theme's main color goes on keywords, and the cursor is orange in all of them.
+- **Grays:** numbered by lightness, from 16 (darkest) to 100 (white). There's a neutral set, and each theme has its own.
+- **Signal colors:** red, orange, yellow, green, cyan, blue, purple and pink, for errors, warnings, diffs and notes. They're the same in every theme.
+- **Highlight:** a background color for highlighted text.
 
 ## Use
 
 - `palette.json` has every color as hex and OKLCH.
-- `palette.css` has the same colors as CSS variables. Set `data-knurl="poster-light"`, or any other sibling and mode, on an element to choose it.
+- `palette.css` has the same colors as CSS variables. Set `data-knurl="poster-light"`, or any other theme and mode, on an element to choose it.
 
 ## Change a color
 
