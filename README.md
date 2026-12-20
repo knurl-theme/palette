@@ -6,16 +6,16 @@ The colors behind [Knurl](https://github.com/knurl-theme): neutral grays, four a
 
 | Accent | Button | Link in light | Link in dark |
 | --- | --- | --- | --- |
-| Cobalt | `#0171e3` | `#0065ce` | `#6eacff` |
-| Copper | `#be5611` | `#b44e00` | `#fa8c52` |
-| Garnet | `#cd2b52` | `#cc2a51` | `#ff8393` |
-| Malachite | `#2a8630` | `#207e28` | `#64bd65` |
+| Cobalt | `#0171e3` | `#0063c9` | `#6eacff` |
+| Copper | `#be5611` | `#aa4900` | `#fa8c52` |
+| Garnet | `#cd2b52` | `#c4204b` | `#ff8393` |
+| Malachite | `#2a8630` | `#15761f` | `#64bd65` |
 
 ## What's in it
 
 - **Grays.** Named by lightness, for surfaces and text.
 - **Accents.** Each has shades for links, buttons, selections and tints.
-- **Signals.** Red, orange, yellow, green, cyan, blue, purple and pink, for errors, warnings, diffs and callouts. Four of them are the accents.
+- **Signals.** Red, orange, yellow, green, cyan, blue, purple and pink, for errors, warnings, diffs and callouts. Orange, green and blue are the accents.
 - **Code.** Each accent comes with colors for strings, numbers, types, members, functions and decorators. They stay clear of the accent, which keeps keywords to itself.
 - **Highlight.** A marker pen, to sit behind text.
 

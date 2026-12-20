@@ -10,18 +10,20 @@ ROOT = Path(__file__).parent
 GRAYS = [16, 20, 23, 25, 28, 32, 35, 38, 44, 48, 50, 54, 56, 60, 62, 65, 68, 71, 75, 77, 79, 83, 87, 91, 94, 95, 96, 97, 99, 100]
 GRAY_HUE = 286
 
-# Buttons use these exact colors in light and dark. "link" is the lightness of links in light mode.
+# Buttons use these exact colors in light and dark.
 ACCENTS = {
-    "cobalt": dict(lightness=0.563, chroma=0.193, hue=256.2, link=0.522),
-    "copper": dict(lightness=0.575, chroma=0.152, hue=47.2, link=0.548),
-    "garnet": dict(lightness=0.560, chroma=0.196, hue=13.3, link=0.558),
-    "malachite": dict(lightness=0.547, chroma=0.150, hue=144.1, link=0.521),
+    "cobalt": dict(lightness=0.563, chroma=0.193, hue=256.2),
+    "copper": dict(lightness=0.575, chroma=0.152, hue=47.2),
+    "garnet": dict(lightness=0.560, chroma=0.196, hue=13.3),
+    "malachite": dict(lightness=0.547, chroma=0.150, hue=144.1),
 }
+LIGHT_TEXT_CONTRAST = 5.7  # WCAG contrast on white for links and code, so they stay readable on selections too.
 DARK_LINK_APCA = 55  # How strongly dark-mode links read against the page, the same for every accent.
 
-# Fixed colors for meaning: errors, warnings, diffs, terminals, callouts. Four are the accents' links, so they match.
+# Fixed colors for meaning: errors, warnings, diffs, terminals, callouts. Three are the accents' links, so they match.
+# Red has a hue of its own, so an error never looks like a Garnet link. Its lightness is set by hand: solved for contrast, it turns pink.
 SIGNALS = {
-    "red": "garnet",
+    "red": dict(chroma=0.210, hue=25, light=0.54, dark=0.69),
     "orange": "copper",
     "yellow": dict(chroma=0.130, hue=88),
     "green": "malachite",
@@ -44,6 +46,7 @@ CODE = {
     "meta": "pink",
 }
 CODE_TAKEN = {"copper": "number", "garnet": "meta", "malachite": "string"}
+STAND_IN_CHROMA = 0.160  # Keeps the stand-in blue quieter than the accent.
 CODE_CHROMA = {"light": 0.85, "dark": 0.65}  # How much of a signal's chroma code keeps. Dark colors on white need more.
 
 
@@ -114,17 +117,18 @@ def dark_lightness(chroma, hue, contrast):
     return next(step / 500 for step in range(250, 500) if apca(color(step / 500, chroma, hue)["hex"], page) >= contrast)
 
 
-def accent(lightness, chroma, hue, link):
+def accent(lightness, chroma, hue):
     strength = min(chroma / 0.16, 1)
 
     def tint(tint_lightness, base, extra):
         return color(tint_lightness, base + extra * strength, hue)
 
+    light_link = light_lightness(chroma, hue, LIGHT_TEXT_CONTRAST)
     dark_link = dark_lightness(chroma, hue, DARK_LINK_APCA)
     return {
         "light": {
-            "link": color(link, chroma, hue),
-            "link-hover": color(link - 0.05, chroma, hue),
+            "link": color(light_link, chroma, hue),
+            "link-hover": color(light_link - 0.05, chroma, hue),
             "fill": color(lightness, chroma, hue),
             "fill-hover": color(lightness - 0.03, chroma, hue),
             "mark": tint(0.89, 0.01, 0.06),
@@ -150,8 +154,8 @@ def signal(source, accents):
         return {mode: accents[source][mode]["link"] for mode in ("light", "dark")}
     chroma, hue = source["chroma"], source["hue"]
     return {
-        "light": color(light_lightness(chroma, hue, LIGHT_SIGNAL_CONTRAST), chroma, hue),
-        "dark": color(dark_lightness(chroma, hue, DARK_LINK_APCA), chroma, hue),
+        "light": color(source.get("light") or light_lightness(chroma, hue, LIGHT_SIGNAL_CONTRAST), chroma, hue),
+        "dark": color(source.get("dark") or dark_lightness(chroma, hue, DARK_LINK_APCA), chroma, hue),
     }
 
 
@@ -159,13 +163,14 @@ def code(name):
     """A quieter signal, and a "soft" shade of it nearer the text color, to tell related tokens apart."""
     seed = SIGNALS[name]
     seed = ACCENTS[seed] if isinstance(seed, str) else seed
-    chroma, hue = {mode: seed["chroma"] * share for mode, share in CODE_CHROMA.items()}, seed["hue"]
+    strength = min(seed["chroma"], STAND_IN_CHROMA) if name == "blue" else seed["chroma"]
+    chroma, hue = {mode: strength * share for mode, share in CODE_CHROMA.items()}, seed["hue"]
     soft = {mode: c * 0.6 for mode, c in chroma.items()}
     return {
-        "light": color(light_lightness(chroma["light"], hue, 5.5), chroma["light"], hue),
+        "light": color(light_lightness(chroma["light"], hue, LIGHT_TEXT_CONTRAST), chroma["light"], hue),
         "dark": color(dark_lightness(chroma["dark"], hue, 60), chroma["dark"], hue),
     }, {
-        "light": color(light_lightness(soft["light"], hue, 7), soft["light"], hue),
+        "light": color(light_lightness(soft["light"], hue, 8.5), soft["light"], hue),
         "dark": color(dark_lightness(soft["dark"], hue, 76), soft["dark"], hue),
     }
 
@@ -185,12 +190,14 @@ def check(palette):
             "light button": (white, light["fill"]),
             "light selected row": (ink, light["selected"]),
             "light text selection": (ink, light["mark"]),
+            "light link on selection": (light["link"], light["selected"]),
             "dark link on page": (dark["link"], dark_page),
             "dark link on tint": (dark["link"], dark["tint"]),
             "dark button": (white, dark["fill"]),
             "dark text selection": (white, dark["mark"]),
         }
         pairs |= {f"light {part}": (light[part], white) for part in CODE}
+        pairs |= {f"light {part} on selection": (light[part], light["selected"]) for part in CODE}
         pairs |= {f"dark {part}": (dark[part], dark_page) for part in CODE}
         worst = min(pairs, key=lambda pair: wcag(*pairs[pair]))
         ratio = wcag(*pairs[worst])
