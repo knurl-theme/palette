@@ -9,14 +9,15 @@ ROOT = Path(__file__).parent
 # Grays are named by their OKLCH lightness, in percent.
 GRAYS = [16, 20, 23, 25, 28, 32, 35, 38, 44, 48, 50, 54, 56, 60, 62, 65, 68, 71, 75, 77, 79, 83, 87, 91, 94, 95, 96, 97, 99, 100]
 
-# Four siblings cut from one cloth. They share six pigments: vermilion, avocado, rhodamine, gold, cobalt and violet, with
-# properties in a lighter gray and comments quiet and italic. A vermilion-orange cursor marks every one of them. What tells
-# them apart is color alone: which pigment leads. The lead colors the keywords, links, selection and button, and vermilion
-# takes over the lead's usual token. Poster leads with vermilion, Brass with gold, Enamel with cobalt (vermilion calls) and
-# Patina with green (vermilion strings). All four sit on neutral white and charcoal paper.
+# Four siblings cut from one cloth. They share seven pigments: vermilion, avocado, rhodamine, gold, cobalt, violet and teal
+# (teal for properties), with comments quiet and italic. A vermilion-orange cursor marks every one of them. What tells them
+# apart is color alone: which pigment leads. The lead colors the keywords, links, selection and button, and another pigment
+# takes over the lead's usual token: vermilion for Enamel's calls, cobalt for Patina's strings (and vermilion for its calls,
+# so green never sits beside large runs of red). All four sit on neutral white and charcoal paper.
 # Leads are vivid, and code is rich but no brighter than it must be to read: in dark mode every code color sits at the same
-# weight, about 6.5:1. These choices come from a 600-vote blind bakeoff (vivid leads won 40 to 20 against balanced, rich
-# code 21 to 11 against moderate, and gray properties 29 to 19 against properties in text color).
+# weight, about 7:1. These choices come from a 600-vote blind bakeoff (vivid leads won 40 to 20 against balanced, rich
+# code 21 to 11 against moderate) and a blind judging of real VS Code captures, where gray properties read as monochrome
+# and Patina's green beside vermilion strings read as Christmas.
 # Every color is OKLCH: (lightness, chroma, hue). "editor" is the ground, which tints and shifts that sibling's grays.
 SIBLINGS = {
     "poster": {
@@ -25,7 +26,7 @@ SIBLINGS = {
             "string": (0.498, 0.157, 144.9),
             "number": (0.537, 0.169, 351.9),
             "type": (0.518, 0.106, 83.9),
-            "member": (0.409, 0.000, 0.0),
+            "member": (0.505, 0.170, 182.0),
             "function": (0.521, 0.171, 259.1),
             "meta": (0.534, 0.171, 302.2),
             "link": (0.450, 0.179, 32.9),
@@ -39,7 +40,7 @@ SIBLINGS = {
             "string": (0.701, 0.145, 145.0),
             "number": (0.736, 0.144, 352.1),
             "type": (0.720, 0.145, 83.8),
-            "member": (0.808, 0.000, 0.0),
+            "member": (0.707, 0.145, 182.0),
             "function": (0.718, 0.144, 259.3),
             "meta": (0.732, 0.143, 301.9),
             "link": (0.765, 0.141, 32.0),
@@ -55,7 +56,7 @@ SIBLINGS = {
             "string": (0.501, 0.158, 144.9),
             "number": (0.539, 0.171, 352.0),
             "type": (0.534, 0.169, 39.6),
-            "member": (0.413, 0.000, 0.0),
+            "member": (0.505, 0.170, 182.0),
             "function": (0.521, 0.171, 259.1),
             "meta": (0.536, 0.171, 302.2),
             "link": (0.496, 0.103, 77.6),
@@ -69,7 +70,7 @@ SIBLINGS = {
             "string": (0.707, 0.145, 145.1),
             "number": (0.742, 0.143, 351.8),
             "type": (0.739, 0.145, 35.2),
-            "member": (0.814, 0.000, 0.0),
+            "member": (0.707, 0.145, 182.0),
             "function": (0.725, 0.144, 259.1),
             "meta": (0.736, 0.145, 301.9),
             "link": (0.754, 0.156, 90.0),
@@ -85,7 +86,7 @@ SIBLINGS = {
             "string": (0.501, 0.157, 145.0),
             "number": (0.540, 0.171, 352.3),
             "type": (0.521, 0.107, 83.2),
-            "member": (0.413, 0.000, 0.0),
+            "member": (0.505, 0.170, 182.0),
             "function": (0.536, 0.170, 39.8),
             "meta": (0.540, 0.170, 329.9),
             "link": (0.482, 0.201, 266.2),
@@ -99,7 +100,7 @@ SIBLINGS = {
             "string": (0.708, 0.145, 144.8),
             "number": (0.739, 0.143, 352.2),
             "type": (0.724, 0.145, 83.8),
-            "member": (0.811, 0.000, 0.0),
+            "member": (0.707, 0.145, 182.0),
             "function": (0.736, 0.144, 44.3),
             "meta": (0.738, 0.144, 329.7),
             "link": (0.755, 0.125, 265.6),
@@ -112,11 +113,11 @@ SIBLINGS = {
     "patina": {
         "light": {
             "keyword": (0.458, 0.126, 150.0),
-            "string": (0.539, 0.170, 39.5),
+            "string": (0.525, 0.170, 259.2),
             "number": (0.543, 0.169, 351.9),
             "type": (0.523, 0.107, 83.8),
-            "member": (0.417, 0.000, 0.0),
-            "function": (0.526, 0.169, 259.2),
+            "member": (0.505, 0.170, 182.0),
+            "function": (0.538, 0.170, 39.5),
             "meta": (0.539, 0.170, 301.8),
             "link": (0.458, 0.126, 150.0),
             "cursor": (0.598, 0.165, 46.9),
@@ -126,11 +127,11 @@ SIBLINGS = {
         },
         "dark": {
             "keyword": (0.745, 0.15, 150.0),
-            "string": (0.745, 0.144, 44.5),
+            "string": (0.733, 0.145, 259.2),
             "number": (0.749, 0.144, 352.4),
             "type": (0.734, 0.144, 83.9),
-            "member": (0.823, 0.000, 0.0),
-            "function": (0.732, 0.139, 258.8),
+            "member": (0.707, 0.145, 182.0),
+            "function": (0.745, 0.145, 44.5),
             "meta": (0.745, 0.144, 302.0),
             "link": (0.745, 0.15, 150.0),
             "cursor": (0.738, 0.170, 47.1),
