@@ -13,7 +13,8 @@ GRAYS = [16, 20, 23, 25, 28, 32, 35, 38, 44, 48, 50, 54, 56, 60, 62, 65, 68, 71,
 # (teal for properties), with comments quiet and italic. A vermilion-orange cursor marks every one of them. What tells them
 # apart is color alone: which pigment leads. The lead colors the keywords, links, selection and button, and another pigment
 # takes over the lead's usual token: vermilion for Enamel's calls, cobalt for Patina's strings (and vermilion for its calls,
-# so green never sits beside large runs of red). All four sit on neutral white and charcoal paper.
+# so green never sits beside large runs of red). Poster leads with vermilion, so the same rule turns its code: cobalt strings,
+# violet calls and avocado for meta, the rarest token. All four sit on neutral white and charcoal paper.
 # Leads are vivid, and code is rich but no brighter than it must be to read: in dark mode every code color sits at the same
 # weight, about 7:1. These choices come from a 600-vote blind bakeoff (vivid leads won 40 to 20 against balanced, rich
 # code 21 to 11 against moderate) and a blind judging of real VS Code captures, where gray properties read as monochrome
@@ -23,12 +24,12 @@ SIBLINGS = {
     "poster": {
         "light": {
             "keyword": (0.450, 0.179, 32.9),
-            "string": (0.498, 0.157, 144.9),
+            "string": (0.521, 0.171, 259.1),
             "number": (0.537, 0.169, 351.9),
             "type": (0.518, 0.106, 83.9),
             "member": (0.505, 0.170, 182.0),
-            "function": (0.521, 0.171, 259.1),
-            "meta": (0.534, 0.171, 302.2),
+            "function": (0.534, 0.171, 302.2),
+            "meta": (0.498, 0.157, 144.9),
             "link": (0.450, 0.179, 32.9),
             "cursor": (0.608, 0.169, 46.8),
             "fill": (0.584, 0.199, 43.8),
@@ -37,12 +38,12 @@ SIBLINGS = {
         },
         "dark": {
             "keyword": (0.765, 0.141, 32.0),
-            "string": (0.701, 0.145, 145.0),
+            "string": (0.718, 0.144, 259.3),
             "number": (0.736, 0.144, 352.1),
             "type": (0.720, 0.145, 83.8),
             "member": (0.707, 0.145, 182.0),
-            "function": (0.718, 0.144, 259.3),
-            "meta": (0.732, 0.143, 301.9),
+            "function": (0.732, 0.143, 301.9),
+            "meta": (0.701, 0.145, 145.0),
             "link": (0.765, 0.141, 32.0),
             "cursor": (0.729, 0.170, 47.0),
             "fill": (0.584, 0.199, 43.8),
